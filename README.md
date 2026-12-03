@@ -13,6 +13,12 @@ npm run dev
 
 Ouvrir [http://127.0.0.1:47231](http://127.0.0.1:47231). Le serveur écoute sur toutes les interfaces, port 47231.
 
+## GitHub Pages
+
+`.github/workflows/pages.yml` publie chaque push sur `main` : export statique avec `NEXT_PUBLIC_BASE_PATH=/radikan`, puis GitHub Pages. L'adresse prévue est [https://hugotorche.github.io/radikan/](https://hugotorche.github.io/radikan/), une fois le dépôt public `hugotorche/radikan` créé et Pages réglé sur GitHub Actions.
+
+En local, cette variable n'est pas définie : les adresses restent à la racine.
+
 `npm test` vérifie que les 17 fiches et leurs pièces se correspondent. `npm run lint` lance ESLint.
 
 ## Données
