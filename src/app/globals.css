@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3efe6;
+  --ink: #1c1917;
+  --seal: #c2412d;
+  --seal-soft: #f8e6e0;
+  --card: #fffdf8;
+  --line: #e4d9c8;
+  --muted: #6f675c;
+  --desk: #d9d1c3;
+  --background: #f3efe6;
+  --foreground: #1c1917;
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-seal: var(--seal);
+  --color-seal-soft: var(--seal-soft);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-desk: var(--desk);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit), var(--font-noto-sans), "Noto Sans CJK JP", sans-serif;
+  --font-kanji: var(--font-noto-serif), "Noto Serif CJK JP", "Droid Sans Fallback", serif;
+  --font-display: var(--font-newsreader), var(--font-noto-serif), serif;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-outfit), var(--font-noto-sans), "Noto Sans CJK JP", sans-serif;
+}
+
+.genko {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      rgba(194, 65, 45, 0.45) calc(50% - 0.5px),
+      rgba(194, 65, 45, 0.45) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      rgba(28, 25, 23, 0.14) calc(50% - 0.5px),
+      rgba(28, 25, 23, 0.14) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

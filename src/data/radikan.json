@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "radicals": [
+    {
+      "id": "otsu",
+      "kangxi": 5,
+      "kangxiChar": "乙",
+      "nameJa": "おつ",
+      "meaningFr": "crochet",
+      "strokes": 1,
+      "forms": [
+        { "id": "otsu", "char": "乙", "nameJa": "おつ", "place": "crochet" }
+      ]
+    },
+    {
+      "id": "hito",
+      "kangxi": 9,
+      "kangxiChar": "人",
+      "nameJa": "にんべん",
+      "meaningFr": "être humain",
+      "strokes": 2,
+      "forms": [
+        { "id": "ninben", "char": "亻", "nameJa": "にんべん", "place": "à gauche" },
+        { "id": "hito", "char": "人", "nameJa": "ひと", "place": "forme pleine" }
+      ]
+    },
+    {
+      "id": "ichi",
+      "kangxi": 1,
+      "kangxiChar": "一",
+      "nameJa": "いち",
+      "meaningFr": "un",
+      "strokes": 1,
+      "forms": [
+        { "id": "ichi", "char": "一", "nameJa": "いち", "place": "trait" }
+      ]
+    },
+    {
+      "id": "katana",
+      "kangxi": 18,
+      "kangxiChar": "刀",
+      "nameJa": "りっとう",
+      "meaningFr": "couteau",
+      "strokes": 2,
+      "forms": [
+        { "id": "rittou", "char": "刂", "nameJa": "りっとう", "place": "à droite" },
+        { "id": "katana", "char": "刀", "nameJa": "かたな", "place": "forme pleine" }
+      ]
+    },
+    {
+      "id": "ukanmuri",
+      "kangxi": 40,
+      "kangxiChar": "宀",
+      "nameJa": "うかんむり",
+      "meaningFr": "toit",
+      "strokes": 3,
+      "forms": [
+        { "id": "ukanmuri", "char": "宀", "nameJa": "うかんむり", "place": "en haut" }
+      ]
+    },
+    {
+      "id": "te",
+      "kangxi": 64,
+      "kangxiChar": "手",
+      "nameJa": "てへん",
+      "meaningFr": "main",
+      "strokes": 3,
+      "forms": [
+        { "id": "tehen", "char": "扌", "nameJa": "てへん", "place": "à gauche" },
+        { "id": "te", "char": "手", "nameJa": "て", "place": "forme pleine" }
+      ]
+    },
+    {
+      "id": "nobun",
+      "kangxi": 66,
+      "kangxiChar": "攴",
+      "nameJa": "のぶん",
+      "meaningFr": "action, bâton",
+      "strokes": 4,
+      "forms": [
+        { "id": "nobun", "char": "攵", "nameJa": "のぶん", "place": "à droite" }
+      ]
+    },
+    {
+      "id": "mizu",
+      "kangxi": 85,
+      "kangxiChar": "水",
+      "nameJa": "みず",
+      "meaningFr": "eau",
+      "strokes": 4,
+      "forms": [
+        { "id": "mizu", "char": "水", "nameJa": "みず", "place": "forme pleine" },
+        { "id": "sanzui", "char": "氵", "nameJa": "さんずい", "place": "à gauche" }
+      ]
+    },
+    {
+      "id": "kusa",
+      "kangxi": 140,
+      "kangxiChar": "艸",
+      "nameJa": "くさかんむり",
+      "meaningFr": "herbe",
+      "strokes": 3,
+      "forms": [
+        { "id": "kusa", "char": "艹", "nameJa": "くさかんむり", "place": "en haut" }
+      ]
+    },
+    {
+      "id": "gen",
+      "kangxi": 149,
+      "kangxiChar": "言",
+      "nameJa": "ごんべん",
+      "meaningFr": "parole",
+      "strokes": 7,
+      "forms": [
+        { "id": "gonben", "char": "言", "nameJa": "ごんべん", "place": "à gauche ou en bas" }
+      ]
+    },
+    {
+      "id": "kuruma",
+      "kangxi": 159,
+      "kangxiChar": "車",
+      "nameJa": "くるま",
+      "meaningFr": "véhicule",
+      "strokes": 7,
+      "forms": [
+        { "id": "kuruma", "char": "車", "nameJa": "くるま", "place": "à gauche" }
+      ]
+    },
+    {
+      "id": "shinnyou",
+      "kangxi": 162,
+      "kangxiChar": "辵",
+      "nameJa": "しんにょう",
+      "meaningFr": "chemin",
+      "strokes": 3,
+      "forms": [
+        { "id": "shinnyou", "char": "辶", "nameJa": "しんにょう", "place": "à gauche et en bas" }
+      ]
+    },
+    {
+      "id": "oka",
+      "kangxi": 170,
+      "kangxiChar": "阜",
+      "nameJa": "こざとへん",
+      "meaningFr": "colline",
+      "strokes": 3,
+      "forms": [
+        { "id": "kozato", "char": "阝", "nameJa": "こざとへん", "place": "à gauche" }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "龺",
+      "char": "龺",
+      "meaningFr": "soleil levant",
+      "strokes": 8
+    },
+    {
+      "id": "乞",
+      "char": "乞",
+      "meaningFr": "supplier",
+      "strokes": 3
+    },
+    {
+      "id": "至",
+      "char": "至",
+      "meaningFr": "parvenir",
+      "strokes": 6
+    },
+    {
+      "id": "圣",
+      "char": "圣",
+      "meaningFr": "abrégé de 巠",
+      "strokes": 5
+    },
+    {
+      "id": "右",
+      "char": "右",
+      "meaningFr": "droite",
+      "strokes": 5
+    },
+    {
+      "id": "云",
+      "char": "云",
+      "meaningFr": "dire",
+      "strokes": 4
+    },
+    {
+      "id": "祭",
+      "char": "祭",
+      "meaningFr": "fête",
+      "strokes": 11
+    },
+    {
+      "id": "敬",
+      "char": "敬",
+      "meaningFr": "respect",
+      "strokes": 12
+    },
+    {
+      "id": "米",
+      "char": "米",
+      "meaningFr": "riz",
+      "strokes": 6
+    },
+    {
+      "id": "关",
+      "char": "关",
+      "meaningFr": "élément graphique",
+      "strokes": 6
+    },
+    {
+      "id": "孝",
+      "char": "孝",
+      "meaningFr": "piété filiale",
+      "strokes": 7
+    },
+    {
+      "id": "娄",
+      "char": "娄",
+      "meaningFr": "米 sur 女",
+      "strokes": 9
+    },
+    {
+      "id": "木",
+      "char": "木",
+      "meaningFr": "arbre",
+      "strokes": 4
+    },
+    {
+      "id": "寺",
+      "char": "寺",
+      "meaningFr": "temple",
+      "strokes": 6
+    },
+    {
+      "id": "舌",
+      "char": "舌",
+      "meaningFr": "langue",
+      "strokes": 6
+    }
+  ],
+  "kanji": [
+    {
+      "char": "乾",
+      "meaningsFr": ["sec", "sécher"],
+      "on": ["カン", "ケン"],
+      "kun": ["かわ.く", "かわ.かす", "ほ.す", "ひ", "いぬい"],
+      "strokes": 11,
+      "grade": 8,
+      "jlpt": 2,
+      "radicalId": "otsu",
+      "radicalNoteFr": "Le radical 乙 est le crochet final de 乞, à droite.",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "龺" },
+          { "ref": "乞", "containsRadical": true }
+        ]
+      }
+    },
+    {
+      "char": "到",
+      "meaningsFr": ["arriver", "atteindre"],
+      "on": ["トウ"],
+      "kun": ["いた.る"],
+      "strokes": 8,
+      "grade": 8,
+      "jlpt": 3,
+      "radicalId": "katana",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "至" },
+          { "ref": "rittou", "radical": true }
+        ]
+      }
+    },
+    {
+      "char": "求",
+      "meaningsFr": ["chercher", "demander"],
+      "on": ["キュウ"],
+      "kun": ["もと.める"],
+      "strokes": 7,
+      "grade": 4,
+      "jlpt": 3,
+      "radicalId": "mizu",
+      "radicalNoteFr": "Clé de dictionnaire : 水 n'est pas dessiné dans le caractère.",
+      "structure": null
+    },
+    {
+      "char": "軽",
+      "meaningsFr": ["léger"],
+      "on": ["ケイ"],
+      "kun": ["かる.い", "かろ.やか", "かろ.んじる"],
+      "strokes": 12,
+      "grade": 3,
+      "jlpt": 2,
+      "radicalId": "kuruma",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "kuruma", "radical": true },
+          { "ref": "圣" }
+        ]
+      }
+    },
+    {
+      "char": "若",
+      "meaningsFr": ["jeune", "si"],
+      "on": ["ジャク", "ニャク"],
+      "kun": ["わか.い", "も.し", "も.しくは"],
+      "strokes": 8,
+      "grade": 6,
+      "jlpt": 3,
+      "radicalId": "kusa",
+      "structure": {
+        "layout": "tb",
+        "parts": [
+          { "ref": "kusa", "radical": true },
+          { "ref": "右" }
+        ]
+      }
+    },
+    {
+      "char": "与",
+      "meaningsFr": ["donner", "participer à"],
+      "on": ["ヨ"],
+      "kun": ["あた.える", "あず.かる", "くみ.する"],
+      "strokes": 3,
+      "grade": 8,
+      "jlpt": 3,
+      "radicalId": "ichi",
+      "radicalNoteFr": "Forme simplifiée de 與, rangée sous le radical 一.",
+      "structure": null
+    },
+    {
+      "char": "伝",
+      "meaningsFr": ["transmettre"],
+      "on": ["デン", "テン"],
+      "kun": ["つた.わる", "つた.える", "つた.う", "つて"],
+      "strokes": 6,
+      "grade": 4,
+      "jlpt": 3,
+      "radicalId": "hito",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "ninben", "radical": true },
+          { "ref": "云" }
+        ]
+      }
+    },
+    {
+      "char": "際",
+      "meaningsFr": ["occasion", "bord"],
+      "on": ["サイ"],
+      "kun": ["きわ"],
+      "strokes": 14,
+      "grade": 5,
+      "jlpt": 3,
+      "radicalId": "oka",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "kozato", "radical": true },
+          { "ref": "祭" }
+        ]
+      }
+    },
+    {
+      "char": "警",
+      "meaningsFr": ["avertir"],
+      "on": ["ケイ"],
+      "kun": ["いまし.める"],
+      "strokes": 19,
+      "grade": 6,
+      "jlpt": 3,
+      "radicalId": "gen",
+      "radicalNoteFr": "Le radical 言 est en bas.",
+      "structure": {
+        "layout": "tb",
+        "parts": [
+          { "ref": "敬" },
+          { "ref": "gonben", "radical": true }
+        ]
+      }
+    },
+    {
+      "char": "察",
+      "meaningsFr": ["examiner", "constater"],
+      "on": ["サツ"],
+      "kun": [],
+      "strokes": 14,
+      "grade": 4,
+      "jlpt": 3,
+      "radicalId": "ukanmuri",
+      "radicalNoteFr": "Le radical 宀 est le toit.",
+      "structure": {
+        "layout": "tb",
+        "parts": [
+          { "ref": "ukanmuri", "radical": true },
+          { "ref": "祭" }
+        ]
+      }
+    },
+    {
+      "char": "迷",
+      "meaningsFr": ["s'égarer"],
+      "on": ["メイ"],
+      "kun": ["まよ.う"],
+      "strokes": 9,
+      "grade": 5,
+      "jlpt": 3,
+      "radicalId": "shinnyou",
+      "structure": {
+        "layout": "lb",
+        "parts": [
+          { "ref": "米" },
+          { "ref": "shinnyou", "radical": true }
+        ]
+      }
+    },
+    {
+      "char": "送",
+      "meaningsFr": ["envoyer"],
+      "on": ["ソウ"],
+      "kun": ["おく.る"],
+      "strokes": 9,
+      "grade": 3,
+      "jlpt": 4,
+      "radicalId": "shinnyou",
+      "structure": {
+        "layout": "lb",
+        "parts": [
+          { "ref": "关" },
+          { "ref": "shinnyou", "radical": true }
+        ]
+      }
+    },
+    {
+      "char": "教",
+      "meaningsFr": ["enseigner"],
+      "on": ["キョウ"],
+      "kun": ["おし.える", "おそ.わる"],
+      "strokes": 11,
+      "grade": 2,
+      "jlpt": 4,
+      "radicalId": "nobun",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "孝" },
+          { "ref": "nobun", "radical": true }
+        ]
+      }
+    },
+    {
+      "char": "数",
+      "meaningsFr": ["nombre", "compter"],
+      "on": ["スウ", "ス"],
+      "kun": ["かず", "かぞ.える"],
+      "strokes": 13,
+      "grade": 2,
+      "jlpt": 3,
+      "radicalId": "nobun",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "娄" },
+          { "ref": "nobun", "radical": true }
+        ]
+      }
+    },
+    {
+      "char": "休",
+      "meaningsFr": ["repos", "se reposer"],
+      "on": ["キュウ"],
+      "kun": ["やす.む", "やす.まる", "やす.める"],
+      "strokes": 6,
+      "grade": 1,
+      "jlpt": 5,
+      "radicalId": "hito",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "ninben", "radical": true },
+          { "ref": "木" }
+        ]
+      }
+    },
+    {
+      "char": "持",
+      "meaningsFr": ["tenir", "avoir"],
+      "on": ["ジ"],
+      "kun": ["も.つ"],
+      "strokes": 9,
+      "grade": 3,
+      "jlpt": 4,
+      "radicalId": "te",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "tehen", "radical": true },
+          { "ref": "寺" }
+        ]
+      }
+    },
+    {
+      "char": "話",
+      "meaningsFr": ["parler", "récit"],
+      "on": ["ワ"],
+      "kun": ["はな.す", "はなし"],
+      "strokes": 13,
+      "grade": 2,
+      "jlpt": 5,
+      "radicalId": "gen",
+      "structure": {
+        "layout": "lr",
+        "parts": [
+          { "ref": "gonben", "radical": true },
+          { "ref": "舌" }
+        ]
+      }
+    }
+  ]
+}
