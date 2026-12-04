@@ -1,4 +1,4 @@
-import { allKanji, getRadical, isLayout, resolvePart } from "@/lib/db";
+import { allKanji, getRadical, isLayout, partLabel, resolvePart } from "@/lib/db";
 import { ui } from "@/lib/i18n";
 import type { KanjiFigure, KanjiZone } from "@/lib/kanji-figure-model";
 import type { Kanji, PartNode } from "@/lib/types";
@@ -163,6 +163,74 @@ export function kanjiSvgCode(char: string): string {
   return char.codePointAt(0)!.toString(16).padStart(5, "0");
 }
 
+function drawnRadical(node: XmlNode): boolean {
+  const mark = attr(node, "radical");
+  return mark === "general" || mark === "tradit";
+}
+
+/**
+ * KanjiVG sometimes splits one component across several top-level groups
+ * (an enclosure, a radical threaded through the character). `kvg:part` marks
+ * those pieces. Groups without it stay separate, so two 木 stay two targets.
+ */
+function zonesFromManyGroups(kanji: Kanji, groups: XmlNode[]): KanjiFigure | null {
+  if (groups.length < 3) return null;
+  if (groups.some((group) => !attr(group, "element"))) return null;
+
+  type Bucket = { element: string; nodes: XmlNode[]; radicalMark: boolean };
+  const buckets: Bucket[] = [];
+  const split = new Map<string, Bucket>();
+  for (const group of groups) {
+    const element = attr(group, "element")!;
+    const existing = attr(group, "part") ? split.get(element) : undefined;
+    if (existing) {
+      existing.nodes.push(group);
+      existing.radicalMark = existing.radicalMark || drawnRadical(group);
+      continue;
+    }
+    const bucket: Bucket = { element, nodes: [group], radicalMark: drawnRadical(group) };
+    buckets.push(bucket);
+    if (attr(group, "part")) split.set(element, bucket);
+  }
+  if (buckets.length < 2) return null;
+
+  const radical = getRadical(kanji.radicalId);
+  const radicalChars = new Set(radical ? [radical.kangxiChar, ...radical.forms.map((form) => form.char)] : []);
+  const matches = buckets.filter((bucket) => radicalChars.has(bucket.element));
+  if (!matches.length) return null;
+  const marked = matches.filter((bucket) => bucket.radicalMark);
+  const radicalBuckets = new Set(marked.length ? marked : matches.length === 1 ? matches : []);
+  if (!radicalBuckets.size) return null;
+
+  const seen = new Map<string, number>();
+  const zones = buckets.map((bucket) => {
+    const label = partLabel(bucket.element, kanji.radicalId);
+    const count = seen.get(bucket.element) ?? 0;
+    seen.set(bucket.element, count + 1);
+    const id = count === 0 ? label.ref : `${bucket.element}-${count}`;
+    const isRadical = radicalBuckets.has(bucket);
+    return {
+      id,
+      paths: bucket.nodes.flatMap((node) => strokePaths(node)),
+      char: bucket.element,
+      nameJa: label.nameJa,
+      meaningFr: label.meaningFr,
+      meaningEn: label.meaningEn,
+      meaningJa: label.meaningJa,
+      kangxi: isRadical ? label.kangxi : null,
+      radical: isRadical,
+      containsRadical: false,
+      noteFr: null,
+      noteEn: null,
+      noteJa: null,
+      others: [],
+    } satisfies KanjiZone;
+  });
+  if (zones.some((zone) => !zone.paths.length)) return null;
+  const chosen = zones.find((zone) => zone.radical) ?? zones[0];
+  return { whole: false, zones, defaultId: chosen.id };
+}
+
 export function buildFigure(kanji: Kanji, svg: string): KanjiFigure {
   const group = kanjiGroup(parseSvg(svg), kanji.char);
   const top = group.children.filter((child) => child.tag === "g" || child.tag === "path");
@@ -171,19 +239,84 @@ export function buildFigure(kanji: Kanji, svg: string): KanjiFigure {
   const allPaths = strokePaths(group);
 
   const parts = kanji.structure && !loose.length ? kanji.structure.parts : null;
-  if (!parts || groups.length !== parts.length) return wholeFigure(kanji, allPaths);
-
-  const assigned: (string[] | undefined)[] = parts.map(() => undefined);
-  for (const child of groups) {
-    const index = positionIndex(kanji.structure!.layout, attr(child, "position"));
-    if (index === null || index >= parts.length || assigned[index]) return wholeFigure(kanji, allPaths);
-    const paths = strokePaths(child);
-    if (!paths.length) return wholeFigure(kanji, allPaths);
-    assigned[index] = paths;
+  if (parts && groups.length === parts.length) {
+    const assigned: (string[] | undefined)[] = parts.map(() => undefined);
+    let paired = true;
+    for (const child of groups) {
+      const index = positionIndex(kanji.structure!.layout, attr(child, "position"));
+      if (index === null || index >= parts.length || assigned[index]) {
+        paired = false;
+        break;
+      }
+      const paths = strokePaths(child);
+      if (!paths.length) {
+        paired = false;
+        break;
+      }
+      assigned[index] = paths;
+    }
+    if (paired && assigned.every((paths) => paths?.length)) {
+      const zones = parts.map((part, index) => zoneFromPart(kanji, part, assigned[index]!));
+      const marked = zones.find((zone) => zone.radical) ?? zones.find((zone) => zone.containsRadical) ?? zones[0];
+      return { whole: false, zones, defaultId: marked.id };
+    }
   }
-  if (assigned.some((paths) => !paths?.length)) return wholeFigure(kanji, allPaths);
 
-  const zones = parts.map((part, index) => zoneFromPart(kanji, part, assigned[index]!));
-  const marked = zones.find((zone) => zone.radical) ?? zones.find((zone) => zone.containsRadical) ?? zones[0];
-  return { whole: false, zones, defaultId: marked.id };
+  if (!loose.length) {
+    const split = zonesFromManyGroups(kanji, groups);
+    if (split) return split;
+  }
+  const figure = wholeFigure(kanji, allPaths);
+  const chips = fallbackChips(kanji, groups);
+  if (chips.length < 2) return figure;
+  const chosen = chips.find((zone) => zone.radical) ?? chips[0];
+  return { ...figure, chips, defaultId: chosen.id };
+}
+
+/** Parts to offer when the drawing itself cannot be tapped. */
+function fallbackChips(kanji: Kanji, groups: XmlNode[]): KanjiZone[] {
+  const structure = kanji.structure;
+  if (structure && structure.parts.length >= 2 && structure.parts.every((part) => !isLayout(part))) {
+    return structure.parts.map((part) => zoneFromPart(kanji, part, []));
+  }
+
+  const radical = getRadical(kanji.radicalId);
+  const radicalChars = new Set(radical ? [radical.kangxiChar, ...radical.forms.map((form) => form.char)] : []);
+  type Bucket = { element: string };
+  const buckets: Bucket[] = [];
+  const split = new Map<string, Bucket>();
+  for (const group of groups) {
+    const element = attr(group, "element");
+    if (!element || element === kanji.char) continue;
+    const existing = attr(group, "part") ? split.get(element) : undefined;
+    if (existing) continue;
+    const bucket = { element };
+    buckets.push(bucket);
+    if (attr(group, "part")) split.set(element, bucket);
+  }
+  if (buckets.length < 2) return [];
+
+  const seen = new Map<string, number>();
+  return buckets.map((bucket) => {
+    const label = partLabel(bucket.element, kanji.radicalId);
+    const count = seen.get(bucket.element) ?? 0;
+    seen.set(bucket.element, count + 1);
+    const radicalPiece = radicalChars.has(bucket.element);
+    return {
+      id: count === 0 ? label.ref : `${bucket.element}-${count}`,
+      paths: [],
+      char: bucket.element,
+      nameJa: label.nameJa,
+      meaningFr: label.meaningFr,
+      meaningEn: label.meaningEn,
+      meaningJa: label.meaningJa,
+      kangxi: radicalPiece ? label.kangxi : null,
+      radical: radicalPiece,
+      containsRadical: false,
+      noteFr: null,
+      noteEn: null,
+      noteJa: null,
+      others: [],
+    } satisfies KanjiZone;
+  });
 }

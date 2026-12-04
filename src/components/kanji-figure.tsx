@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { ComponentUses } from "@/components/component-uses";
 import { useLang } from "@/components/language-switch";
 import { Tr } from "@/components/tr";
 import { basePath } from "@/lib/base-path";
@@ -48,11 +48,13 @@ export function KanjiFigure({ kanji }: { kanji: Kanji }) {
         <div className="genko mx-auto grid aspect-square w-full max-w-[20.5rem] place-items-center">
           <span className="font-kanji text-[6.75rem] leading-none text-ink">{kanji.char}</span>
         </div>
-        <ComponentCard zone={textZone(kanji)} />
+        <ComponentCard zone={textZone(kanji)} kanji={kanji} />
       </div>
     );
   }
-  const selected = figure.zones.find((zone) => zone.id === selectedId) ?? figure.zones[0];
+  const chips = figure.whole ? (figure.chips ?? []) : [];
+  const choices = chips.length > 1 ? chips : figure.zones;
+  const selected = choices.find((zone) => zone.id === selectedId) ?? choices[0];
   const ordered = figure.whole
     ? figure.zones
     : [...figure.zones.filter((zone) => zone.id !== selected.id), selected];
@@ -85,7 +87,28 @@ export function KanjiFigure({ kanji }: { kanji: Kanji }) {
           <Tr {...ui.touchPart} />
         </p>
       )}
-      <ComponentCard zone={selected} />
+      {chips.length > 1 ? (
+        <div className="mt-3 flex flex-wrap justify-center gap-2" role="group" aria-label={ui.parts[lang]}>
+          {chips.map((chip) => {
+            const pressed = chip.id === selected.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => setSelectedId(chip.id)}
+                className={cn(
+                  "flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3 font-kanji text-xl",
+                  pressed ? "border-seal bg-seal-soft text-seal" : "border-line bg-card text-ink",
+                )}
+              >
+                {chip.char}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+      <ComponentCard zone={selected} kanji={kanji} />
     </div>
   );
 }
@@ -178,7 +201,7 @@ function textZone(kanji: Kanji): KanjiZone {
   };
 }
 
-function ComponentCard({ zone }: { zone: KanjiZone }) {
+function ComponentCard({ zone, kanji }: { zone: KanjiZone; kanji: Kanji }) {
   return (
     <section aria-live="polite" className={cn("mt-4 rounded-3xl border px-4 py-4", zone.radical || zone.containsRadical ? "border-seal/30 bg-seal-soft" : "border-line bg-card")}>
       <div className="flex items-center gap-4">
@@ -215,30 +238,7 @@ function ComponentCard({ zone }: { zone: KanjiZone }) {
           <Tr fr={zone.noteFr} en={zone.noteEn ?? zone.noteFr} ja={zone.noteJa ?? zone.noteFr} />
         </p>
       ) : null}
-      <h2 className="mt-4 text-sm font-medium text-ink">
-        <Tr {...ui.otherKanji} />
-      </h2>
-      {zone.others.length ? (
-        <ul className="mt-2 flex flex-col gap-2">
-          {zone.others.map((other) => (
-            <li key={other.char}>
-              <Link
-                href={`/kanji/${encodeURIComponent(other.char)}`}
-                className="flex min-h-11 items-center gap-3 rounded-2xl border border-line bg-card px-3 py-2 transition-colors hover:bg-seal-soft"
-              >
-                <span className="font-kanji text-2xl text-ink">{other.char}</span>
-                <span className="text-sm text-ink">
-                  <Tr fr={other.meaningFr} en={other.meaningEn} ja={other.meaningJa} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-2 text-sm text-muted">
-          <Tr {...ui.noOtherKanji} />
-        </p>
-      )}
+      {zone.id === "pending" ? null : <ComponentUses zone={zone} current={kanji.char} />}
     </section>
   );
 }

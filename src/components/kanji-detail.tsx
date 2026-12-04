@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { Decomposition } from "@/components/decomposition";
 import { DocumentTitle } from "@/components/language-switch";
 import { KanjiDossier } from "@/components/kanji-words";
 import { KanjiFigure } from "@/components/kanji-figure";
@@ -60,21 +59,6 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
           <ReadingBlock label={ui.on} values={kanji.on} />
           <ReadingBlock label={ui.kun} values={kanji.kun.map(formatKun)} empty={ui.noKun} />
         </div>
-
-        <section className="mt-8">
-          <h2 className="text-xs font-semibold tracking-[0.16em] text-muted">
-            <Tr {...ui.decomposition} />
-          </h2>
-          <div className="mt-3">
-            {kanji.structure ? (
-              <Decomposition node={kanji.structure} />
-            ) : (
-              <p className="rounded-3xl border border-dashed border-line bg-card px-4 py-5 text-sm leading-relaxed text-muted">
-                <Tr {...ui.noParts} />
-              </p>
-            )}
-          </div>
-        </section>
 
         {radical && form ? (
           <section className="mt-4 rounded-3xl border border-seal/30 bg-seal-soft px-4 py-4">

@@ -635,31 +635,7 @@
   "limits": {
     "missingSvg": [],
     "missingFrench": [],
-    "missingJaKeyword": [
-      "候",
-      "勉",
-      "婚",
-      "婦",
-      "完",
-      "官",
-      "容",
-      "師",
-      "意",
-      "昨",
-      "曜",
-      "校",
-      "漢",
-      "社",
-      "究",
-      "給",
-      "規",
-      "談",
-      "議",
-      "院",
-      "電",
-      "館",
-      "験"
-    ],
+    "missingJaKeyword": [],
     "wholeDrawing": [
       {
         "char": "一",
@@ -1234,7 +1210,210 @@
         "reason": "not two top-level groups"
       }
     ],
-    "radicalNameIsReading": []
+    "radicalNameIsReading": [],
+    "doubtfulJaKeyword": [
+      {
+        "char": "円",
+        "ja": [
+          "円",
+          "一円"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "冬",
+        "ja": [
+          "冬",
+          "冬場"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "北",
+        "ja": [
+          "北",
+          "北上"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "千",
+        "ja": [
+          "千",
+          "一千"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "南",
+        "ja": [
+          "南",
+          "南側"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "君",
+        "ja": [
+          "君",
+          "君主"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "妻",
+        "ja": [
+          "妻",
+          "人妻"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "娘",
+        "ja": [
+          "娘",
+          "娘婿"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "昔",
+        "ja": [
+          "昔",
+          "昔話"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "春",
+        "ja": [
+          "春",
+          "今春"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "犬",
+        "ja": [
+          "犬",
+          "愛犬"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "猫",
+        "ja": [
+          "猫",
+          "仔猫"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "町",
+        "ja": [
+          "町",
+          "下町"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "秋",
+        "ja": [
+          "秋",
+          "今秋"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "窓",
+        "ja": [
+          "窓",
+          "同窓"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "箱",
+        "ja": [
+          "箱",
+          "御箱"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "米",
+        "ja": [
+          "米",
+          "全米"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "耳",
+        "ja": [
+          "耳",
+          "中耳"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "腹",
+        "ja": [
+          "腹",
+          "お腹"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "草",
+        "ja": [
+          "草",
+          "仕草"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "薬",
+        "ja": [
+          "薬",
+          "医薬"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "酒",
+        "ja": [
+          "酒",
+          "洋酒"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "雪",
+        "ja": [
+          "雪",
+          "吹雪"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "駅",
+        "ja": [
+          "駅",
+          "宿駅"
+        ],
+        "why": "seulement le kanji"
+      },
+      {
+        "char": "魚",
+        "ja": [
+          "魚",
+          "稚魚"
+        ],
+        "why": "seulement le kanji"
+      }
+    ],
+    "doubtfulRadicalName": []
   },
   "wholeDrawingCount": 143
 }

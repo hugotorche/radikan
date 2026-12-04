@@ -48,6 +48,7 @@ export const ui = {
   kun: { fr: "Kun", en: "Kun", ja: "訓" },
   noKun: { fr: "pas de kun", en: "no kun reading", ja: "訓なし" },
   decomposition: { fr: "DÉCOMPOSITION", en: "BREAKDOWN", ja: "分解" },
+  parts: { fr: "Pièces", en: "Parts", ja: "部品" },
   noParts: {
     fr: "Ce kanji ne se découpe pas en pièces. Le radical ci-dessous est sa clé de dictionnaire.",
     en: "This kanji does not split into parts. The radical below is its dictionary key.",
@@ -64,10 +65,16 @@ export const ui = {
     ja: "字の部品をタップ。",
   },
   otherKanji: {
-    fr: "Autres kanji avec ce composant",
-    en: "Other kanji with this component",
-    ja: "同じ部品の漢字",
+    fr: "Kanji avec ce composant",
+    en: "Kanji with this component",
+    ja: "この部品の漢字",
   },
+  componentWords: {
+    fr: "Mots avec ce composant",
+    en: "Words with this component",
+    ja: "この部品を使う言葉",
+  },
+  thisKanji: { fr: "ici", en: "this", ja: "これ" },
   noOtherKanji: {
     fr: "Aucun autre kanji de la liste.",
     en: "No other kanji in this list.",

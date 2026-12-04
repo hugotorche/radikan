@@ -119,6 +119,69 @@ export function getComponent(id: string): KanjiComponent | undefined {
   return componentById.get(id);
 }
 
+/** Label for a KanjiVG element: this kanji's radical, a known part, or the character. */
+export function partLabel(
+  char: string,
+  radicalId: string,
+): {
+  ref: string;
+  nameJa: string | null;
+  meaningFr: string;
+  meaningEn: string;
+  meaningJa: string;
+  kangxi: number | null;
+} {
+  const own = radicalById.get(radicalId);
+  const ownForm = own?.forms.find((form) => form.char === char);
+  if (own && ownForm) {
+    return {
+      ref: ownForm.id,
+      nameJa: ownForm.nameJa,
+      meaningFr: own.meaningFr,
+      meaningEn: own.meaningEn,
+      meaningJa: own.meaningJa,
+      kangxi: own.kangxi,
+    };
+  }
+  for (const component of componentById.values()) {
+    if (component.char === char) {
+      return {
+        ref: component.id,
+        nameJa: null,
+        meaningFr: component.meaningFr,
+        meaningEn: component.meaningEn,
+        meaningJa: component.meaningJa,
+        kangxi: null,
+      };
+    }
+  }
+  const named = kanjiByChar.get(char);
+  if (named) {
+    return {
+      ref: char,
+      nameJa: null,
+      meaningFr: named.meaningsFr[0] ?? char,
+      meaningEn: named.meaningsEn[0] ?? char,
+      meaningJa: named.meaningsJa[0] ?? char,
+      kangxi: null,
+    };
+  }
+  for (const radical of radicalById.values()) {
+    const form = radical.forms.find((item) => item.char === char);
+    if (form) {
+      return {
+        ref: form.id,
+        nameJa: form.nameJa,
+        meaningFr: radical.meaningFr,
+        meaningEn: radical.meaningEn,
+        meaningJa: radical.meaningJa,
+        kangxi: null,
+      };
+    }
+  }
+  return { ref: char, nameJa: null, meaningFr: char, meaningEn: char, meaningJa: char, kangxi: null };
+}
+
 export function isLayout(node: PartNode): node is { layout: "lr" | "tb" | "lb"; parts: PartNode[] } {
   return "layout" in node;
 }

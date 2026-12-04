@@ -1,4 +1,5 @@
 import { allKanji, getKanji, radicalPlace, resolvePart, validateData } from "../src/lib/db";
+import { componentVocab, kanjiUsingComponent } from "../src/lib/component-uses";
 import { filterKanji } from "../src/lib/search";
 import { buildFigure } from "../src/lib/kanjivg";
 import { readFileSync } from "node:fs";
@@ -60,4 +61,60 @@ const inuFigure = buildFigure(inu, inuSvg);
 if (inuFigure.whole || !inuFigure.zones.some((zone) => zone.char === "𠦝")) {
   throw new Error("乾 : la pièce gauche est 𠦝");
 }
-console.log(`ok ${allKanji().length} kanji, dont ${getKanji("話")?.char}`);
+const charsOf = (ref: string, glyph: string) => kanjiUsingComponent(ref, glyph).map((entry) => entry.char);
+const gonUsers = charsOf("gonben", "言");
+if (!gonUsers.includes("話") || !gonUsers.includes("語") || !gonUsers.includes("読") || !gonUsers.includes("言")) {
+  throw new Error("言 devrait rassembler les kanji qui le portent");
+}
+if (gonUsers.indexOf("話") > gonUsers.indexOf("警")) throw new Error("言 : N5 avant N3");
+const ninUsers = charsOf("ninben", "亻");
+if (!ninUsers.includes("休") || ninUsers.indexOf("人") > ninUsers.indexOf("休")) {
+  throw new Error("亻 : 人 puis 休");
+}
+const shinUsers = charsOf("shinnyou", "辶");
+if (!shinUsers.includes("送") || !shinUsers.includes("迷")) throw new Error("辶 : 送 et 迷");
+if (!charsOf("tehen", "扌").includes("持") || !charsOf("tehen", "扌").includes("手")) {
+  throw new Error("扌 : 持 et 手");
+}
+const tera = charsOf("寺", "寺");
+if (tera[0] !== "時" || !tera.includes("持")) throw new Error("寺 : 時 puis 持");
+const vocab = componentVocab(kanjiUsingComponent("寺", "寺"), [
+  {
+    時: [
+      { w: "時代", k: "じだい", en: "period", fr: "", lv: null },
+      { w: "時間", k: "じかん", en: "time", fr: "heure", lv: "N5" },
+    ],
+    持: [{ w: "持つ", k: "もつ", en: "to hold", fr: "tenir", lv: "N4" }],
+  },
+]);
+if (vocab.map((row) => row.word.w).join(",") !== "時間,持つ") throw new Error("les mots du composant suivent N5 puis N4");
+if (!vocab[0].carriers.includes("時") || !vocab[1].carriers.includes("持")) {
+  throw new Error("chaque mot montre le kanji qui porte le composant");
+}
+
+let tappable = 0;
+for (const kanji of allKanji()) {
+  const code = kanji.char.codePointAt(0)!.toString(16).padStart(5, "0");
+  const svg = readFileSync(`public/kanjivg/${code}.svg`, "utf8");
+  const figure = buildFigure(kanji, svg);
+  if (!figure.whole) tappable += 1;
+  if (kanji.char === "国") {
+    if (figure.whole || figure.zones.map((zone) => zone.char).join("") !== "囗玉") {
+      throw new Error("国 : 囗 et 玉, le cadre en une seule cible");
+    }
+    if (figure.zones.find((zone) => zone.id === figure.defaultId)?.char !== "囗") {
+      throw new Error("国 : le radical 囗 est sélectionné");
+    }
+  }
+  if (kanji.char === "言" && !figure.whole) throw new Error("言 reste un dessin entier");
+  if (kanji.char === "画") {
+    if (!figure.whole) throw new Error("画 : le radical n'est pas un groupe");
+    const chips = (figure.chips ?? []).map((zone) => zone.char).join("");
+    if (chips !== "一由凵") throw new Error(`画 : puces ${chips}`);
+  }
+  if (kanji.char === "言" && figure.chips?.length) throw new Error("言 n'a pas de pièces séparées");
+  if (kanji.char === "休" && figure.chips?.length) throw new Error("休 est cliquable, sans puces");
+  if (kanji.char === "術" && !figure.whole) throw new Error("術 : groupe sans élément, repli");
+}
+if (tappable < 480) throw new Error(`trop peu de kanji tappables (${tappable})`);
+console.log(`ok ${allKanji().length} kanji, ${tappable} tappables, dont ${getKanji("話")?.char}`);

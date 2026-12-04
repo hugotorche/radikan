@@ -20,4 +20,9 @@ export type KanjiFigure = {
   whole: boolean;
   zones: KanjiZone[];
   defaultId: string;
+  /**
+   * Compact stand-ins for a drawing that stays in one piece.
+   * Empty once the drawing itself is tappable.
+   */
+  chips?: KanjiZone[];
 };

@@ -62,6 +62,151 @@ PRIORITY = {
 OTHER_CAP = 80
 LEVEL_ORDER = {"N5": 0, "N4": 1, "N3": 2, None: 3}
 
+# Forced Japanese keywords when the frequency rule still sounds unnatural.
+JA_KEYWORD_OVERRIDES = {
+    "計": ["計算", "時計"],
+    "論": ["議論", "論文"],
+}
+
+# Traditional 部首名 for generated radicals. Seed radicals keep the names in radikan.json.
+RADICAL_NAMES = {
+    2: "ぼう",
+    3: "てん",
+    4: "の",
+    6: "はねぼう",
+    7: "に",
+    8: "なべぶた",
+    10: "にんにょう",
+    11: "いる",
+    12: "はちがしら",
+    13: "まきがまえ",
+    14: "わかんむり",
+    15: "にすい",
+    16: "つくえ",
+    17: "うけばこ",
+    19: "ちから",
+    21: "さじ",
+    23: "かくしがまえ",
+    24: "じゅう",
+    26: "ふしづくり",
+    27: "がんだれ",
+    28: "む",
+    29: "また",
+    30: "くち",
+    31: "くにがまえ",
+    32: "つち",
+    33: "さむらい",
+    34: "ふゆがしら",
+    35: "すいにょう",
+    36: "ゆうべ",
+    37: "だい",
+    38: "おんな",
+    39: "こ",
+    41: "すん",
+    42: "しょう",
+    44: "しかばね",
+    46: "やま",
+    47: "まがりがわ",
+    48: "たくみ",
+    50: "はば",
+    51: "ほす",
+    52: "いとがしら",
+    53: "まだれ",
+    54: "えんにょう",
+    56: "しきがまえ",
+    57: "ゆみ",
+    58: "いのこがしら",
+    59: "さんづくり",
+    60: "ぎょうにんべん",
+    61: "こころ",
+    62: "ほこづくり",
+    63: "と",
+    65: "しんよう",
+    67: "ぶん",
+    68: "とます",
+    69: "おの",
+    70: "ほう",
+    72: "ひ",
+    73: "いわく",
+    74: "つき",
+    75: "き",
+    76: "あくび",
+    77: "とめる",
+    78: "かばね",
+    79: "るまた",
+    80: "なかれ",
+    83: "うじ",
+    84: "きがまえ",
+    86: "ひへん",
+    88: "ちち",
+    93: "うし",
+    94: "いぬ",
+    96: "たま",
+    100: "うまれる",
+    101: "もちいる",
+    102: "た",
+    103: "ひき",
+    104: "やまいだれ",
+    105: "はつがしら",
+    106: "しろ",
+    108: "さら",
+    109: "め",
+    111: "や",
+    112: "いし",
+    113: "しめす",
+    115: "のぎ",
+    116: "あな",
+    117: "たつ",
+    118: "たけ",
+    119: "こめ",
+    120: "いと",
+    122: "あみがしら",
+    123: "ひつじ",
+    124: "はね",
+    125: "おい",
+    128: "みみ",
+    130: "にく",
+    132: "みずから",
+    136: "ます",
+    137: "ふね",
+    138: "うしとら",
+    139: "いろ",
+    144: "ぎょうがまえ",
+    145: "ころも",
+    146: "おおいかんむり",
+    147: "みる",
+    148: "つの",
+    154: "かい",
+    155: "あか",
+    156: "はしる",
+    157: "あし",
+    160: "からい",
+    163: "むら",
+    164: "ひよみのとり",
+    166: "さと",
+    167: "かね",
+    168: "ながい",
+    169: "もん",
+    172: "ふるとり",
+    173: "あめ",
+    174: "あお",
+    175: "あらず",
+    176: "めん",
+    177: "かわ",
+    180: "おと",
+    181: "おおがい",
+    182: "かぜ",
+    183: "とぶ",
+    184: "しょく",
+    185: "くび",
+    187: "うま",
+    189: "たかい",
+    190: "かみがしら",
+    195: "うお",
+    196: "とり",
+    203: "くろ",
+}
+
 
 def download(url: str, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -282,6 +427,8 @@ def main() -> None:
     for radical in seed["radicals"]:
         radicals_by_number[radical["kangxi"]] = json.loads(json.dumps(radical))
     components = {row["id"]: row for row in seed["components"]}
+    seed_component_ids = set(components)
+    doubtful_radicals: list[dict] = []
 
     def reading_name(literal: str) -> str:
         item = by_literal.get(literal)
@@ -314,7 +461,10 @@ def main() -> None:
         if number in radicals_by_number:
             return radicals_by_number[number]
         char = kangxi_char(number)
-        name = reading_name(char)
+        name = RADICAL_NAMES.get(number)
+        if not name:
+            name = reading_name(char)
+            doubtful_radicals.append({"n": number, "char": char, "name": name})
         en = glosses(char, "en") or [char]
         fr = glosses(char, "fr") or en
         ja = glosses(char, "en") and [char]
@@ -355,9 +505,14 @@ def main() -> None:
             text = kanji_form["text"]
             if any(tag in {"rK", "sK"} for tag in kanji_form.get("tags") or []):
                 continue
-            cores = [ch for ch in text if not ("\u3040" <= ch <= "\u30ff" or ch == "ー")]
-            if len(cores) == 1:
-                keyword_index[cores[0]].append((keyword_kind(text, cores[0]), rank_of(kanji_form.get("tags") or entry_tags(entry)), text))
+            form_rank = rank_of(kanji_form.get("tags") or entry_tags(entry))
+            level = vocab_level.get(text)
+            seen_in_word = set()
+            for ch in text:
+                if not is_kanji_char(ch) or ch in seen_in_word:
+                    continue
+                seen_in_word.add(ch)
+                keyword_index[ch].append((text, level, form_rank))
 
     svg_text: dict[str, str] = {}
 
@@ -396,6 +551,8 @@ def main() -> None:
         "missingJaKeyword": [],
         "wholeDrawing": [],
         "radicalNameIsReading": [],
+        "doubtfulJaKeyword": [],
+        "doubtfulRadicalName": [],
     }
     kanji_rows = []
     for char in sorted(selected):
@@ -432,10 +589,12 @@ def main() -> None:
             if not fr:
                 fr = en
                 limits["missingFrench"].append(char)
-            ja = ja_keywords(keyword_index.get(char, []))
+            ja, doubt = ja_keywords(keyword_index.get(char, []), char)
             if not ja:
                 ja = [char]
                 limits["missingJaKeyword"].append(char)
+            if doubt:
+                limits["doubtfulJaKeyword"].append({"char": char, "ja": ja, "why": doubt})
             readings = [r for group in item["readingMeaning"]["groups"] for r in group["readings"]] if item else []
             on = [r["value"] for r in readings if r["type"] == "ja_on"]
             kun = [r["value"] for r in readings if r["type"] == "ja_kun"]
@@ -462,6 +621,14 @@ def main() -> None:
         if notes[0]:
             row["nf"], row["ne"], row["nj"] = notes
         kanji_rows.append(row)
+
+    for ref, comp in components.items():
+        if ref in seed_component_ids:
+            continue
+        words = next((row["ja"] for row in kanji_rows if row["c"] == comp["char"]), None)
+        if words and words[0] != comp["char"]:
+            comp["meaningJa"] = words[0]
+    limits["doubtfulRadicalName"] = doubtful_radicals
 
     kanji_rows.sort(key=lambda row: (-(row["lv"] or 0), row["freq"] if row["freq"] else 99999, row["c"]))
     for row in kanji_rows:
@@ -653,25 +820,69 @@ def compact_component(row: dict) -> dict:
     return {"id": row["id"], "c": row["char"], "fr": row["meaningFr"], "en": row["meaningEn"], "ja": row["meaningJa"]}
 
 
-def keyword_kind(text: str, char: str) -> int:
+def is_kana(ch: str) -> bool:
+    return "\u3040" <= ch <= "\u30ff" or ch == "ー"
+
+
+def is_kanji_char(ch: str) -> bool:
+    code = ord(ch)
+    return (
+        0x3400 <= code <= 0x9FFF
+        or 0xF900 <= code <= 0xFAFF
+        or 0x20000 <= code <= 0x3FFFF
+    )
+
+
+def keyword_score(text: str, char: str, jlpt: str | None, rank: int) -> tuple:
+    """Prefer an ordinary N5–N3 word. Compounds beat rare okurigana."""
+    kana = sum(1 for ch in text if is_kana(ch))
+    cores = [ch for ch in text if is_kanji_char(ch)]
+    awkward = kana > 2 or len(text) > 4
+    level = {"N5": 0, "N4": 1, "N3": 2}.get(jlpt or "", 9)
+    compound = kana == 0 and len(cores) >= 2 and len(text) <= 4 and char in cores
+    simple = bool(jlpt) and text.startswith(char) and text.count(char) == 1 and 1 <= kana <= 2
+    if compound:
+        shape = 0
+    elif simple:
+        shape = 1
+    elif text == char:
+        shape = 2
+    else:
+        shape = 4
+    return (1 if awkward else 0, 0 if jlpt else 1, shape, level, rank, len(text), text)
+
+
+def keyword_doubt(text: str, char: str, jlpt: str | None) -> str | None:
+    kana = sum(1 for ch in text if is_kana(ch))
+    cores = [ch for ch in text if is_kanji_char(ch)]
     if text == char:
-        return 1
-    if text.startswith(char) and text.count(char) == 1:
-        kana = text[len(char):]
-        if 1 <= len(kana) <= 2 and all("\u3040" <= ch <= "\u30ff" or ch == "ー" for ch in kana):
-            return 0
-    return 2
+        return "seulement le kanji"
+    if kana > 2 or len(text) > 4:
+        return "forme lourde"
+    if not jlpt and not (kana == 0 and len(cores) >= 2):
+        return "hors vocabulaire courant"
+    return None
 
 
-def ja_keywords(found: list) -> list[str]:
-    found = sorted(found)
+def ja_keywords(found: list, char: str) -> tuple[list[str], str | None]:
+    if char in JA_KEYWORD_OVERRIDES:
+        return list(JA_KEYWORD_OVERRIDES[char]), None
+    ranked = sorted(found, key=lambda item: keyword_score(item[0], char, item[1], item[2]))
     out = []
-    for _kind, _rank, text in found:
-        if text not in out:
-            out.append(text)
+    seen = set()
+    winner = None
+    for text, level, _rank in ranked:
+        if text in seen:
+            continue
+        seen.add(text)
+        if winner is None:
+            winner = (text, level)
+        out.append(text)
         if len(out) == 2:
             break
-    return out
+    if winner is None:
+        return [], "aucun mot"
+    return out, keyword_doubt(winner[0], char, winner[1])
 
 
 if __name__ == "__main__":
