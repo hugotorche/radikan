@@ -1,4 +1,6 @@
+import { Tr } from "@/components/tr";
 import { isLayout, resolvePart } from "@/lib/db";
+import { ui } from "@/lib/i18n";
 import type { PartNode } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +20,7 @@ export function Decomposition({ node }: { node: PartNode }) {
           <div className="absolute bottom-3 left-3 flex items-end gap-2 text-seal">
             <span className="font-kanji text-4xl leading-none">{radical.char}</span>
             <span className="pb-0.5 text-[11px] font-semibold tracking-wide">
-              部首 · {radical.title}
+              <Tr {...ui.radicalMark} /> · {radical.nameJa}
             </span>
           </div>
         ) : null}
@@ -57,13 +59,17 @@ function Tile({ node }: { node: PartNode }) {
           marked ? "text-seal" : "invisible",
         )}
       >
-        {part.containsRadical ? "RADICAL DEDANS" : "部首"}
+        <Tr {...(part.containsRadical ? ui.radicalInside : ui.radicalMark)} />
       </span>
       <span className="font-kanji text-5xl leading-none text-ink">{part.char}</span>
-      <span className={cn("mt-2 text-sm", marked ? "font-medium text-seal" : "text-muted")}>
-        {part.title}
+      {part.nameJa ? (
+        <span className={cn("mt-2 font-kanji text-sm", marked ? "font-medium text-seal" : "text-muted")}>
+          {part.nameJa}
+        </span>
+      ) : null}
+      <span className={cn(part.nameJa ? "text-xs text-muted" : "mt-2 text-sm", !part.nameJa && (marked ? "font-medium text-seal" : "text-muted"))}>
+        <Tr fr={part.meaningFr} en={part.meaningEn} ja={part.meaningJa} />
       </span>
-      {part.subtitle ? <span className="text-xs text-muted">{part.subtitle}</span> : null}
     </div>
   );
 }

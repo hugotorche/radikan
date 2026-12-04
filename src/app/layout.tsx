@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Newsreader, Noto_Sans_JP, Noto_Serif_JP, Outfit } from "next/font/google";
+import { I18nShell } from "@/components/language-switch";
 import { basePath } from "@/lib/base-path";
+import { LANG_BOOT } from "@/lib/i18n";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -66,11 +69,15 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
+      suppressHydrationWarning
       className={`${outfit.variable} ${newsreader.variable} ${notoSans.variable} ${notoSerif.variable}`}
     >
       <body className="antialiased">
+        <Script id="radikan-lang" strategy="beforeInteractive">
+          {LANG_BOOT}
+        </Script>
         <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-paper md:shadow-[0_24px_60px_rgba(40,30,20,0.16)]">
-          {children}
+          <I18nShell>{children}</I18nShell>
         </div>
       </body>
     </html>

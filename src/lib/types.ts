@@ -33,6 +33,8 @@ export type Radical = {
   kangxiChar: string;
   nameJa: string;
   meaningFr: string;
+  meaningEn: string;
+  meaningJa: string;
   strokes: number;
   forms: RadicalForm[];
 };
@@ -41,6 +43,8 @@ export type KanjiComponent = {
   id: string;
   char: string;
   meaningFr: string;
+  meaningEn: string;
+  meaningJa: string;
   strokes?: number;
   noteFr?: string;
 };
@@ -54,6 +58,8 @@ export type Compound = {
 export type Kanji = {
   char: string;
   meaningsFr: string[];
+  meaningsEn: string[];
+  meaningsJa: string[];
   on: string[];
   kun: string[];
   strokes: number;
@@ -64,6 +70,8 @@ export type Kanji = {
   radicalId: string;
   structure: { layout: Layout; parts: PartNode[] } | null;
   radicalNoteFr?: string;
+  radicalNoteEn?: string;
+  radicalNoteJa?: string;
   similar?: string[];
   compounds?: Compound[];
 };
@@ -78,6 +86,12 @@ export type RadikanData = {
 export type ResolvedPart = {
   ref: string;
   char: string;
+  /** Japanese radical name, when this piece is a radical form. */
+  nameJa: string | null;
+  meaningFr: string;
+  meaningEn: string;
+  meaningJa: string;
+  /** Kept for the existing French layout: radical name, or the French meaning. */
   title: string;
   subtitle: string;
   radical: boolean;

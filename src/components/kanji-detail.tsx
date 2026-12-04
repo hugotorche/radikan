@@ -1,24 +1,36 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { Decomposition } from "@/components/decomposition";
+import { DocumentTitle } from "@/components/language-switch";
 import { KanjiFigure } from "@/components/kanji-figure";
+import { Tr } from "@/components/tr";
 import { Button } from "@/components/ui/button";
-import { getRadical, radicalFormUsed, radicalPosition } from "@/lib/db";
+import { getRadical, radicalFormUsed, radicalPlace } from "@/lib/db";
+import { kangxiPhrase, placePhrase, strokePhrase, ui } from "@/lib/i18n";
 import { buildFigure } from "@/lib/kanjivg";
-import { formatKun, traitLabel } from "@/lib/format";
+import { formatKun } from "@/lib/format";
 import type { Kanji } from "@/lib/types";
 
 export function KanjiDetail({ kanji }: { kanji: Kanji }) {
   const radical = getRadical(kanji.radicalId);
   const form = radicalFormUsed(kanji);
-  const position = radicalPosition(kanji);
+  const place = radicalPlace(kanji);
   const figure = buildFigure(kanji);
+  const placeText = place ? placePhrase(place) : ui.dictionaryKey;
 
   return (
     <article className="pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-      <header className="sticky top-0 z-10 flex items-center gap-1 bg-paper/90 px-2 py-2 backdrop-blur-md">
+      <DocumentTitle
+        fr={`${kanji.char} · ${kanji.meaningsFr[0]} · Radikan`}
+        en={`${kanji.char} · ${kanji.meaningsEn[0]} · Radikan`}
+        ja={`${kanji.char} · ${kanji.meaningsJa[0]} · Radikan`}
+      />
+      <header className="sticky top-[calc(env(safe-area-inset-top)+2.75rem)] z-20 flex items-center gap-1 bg-paper/90 px-2 py-2 backdrop-blur-md">
         <Button variant="ghost" size="icon" asChild>
-          <Link href="/" aria-label="Retour à la liste">
+          <Link href="/">
+            <span className="sr-only">
+              <Tr {...ui.back} />
+            </span>
             <ChevronLeft />
           </Link>
         </Button>
@@ -30,26 +42,36 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
         <KanjiFigure kanji={kanji.char} figure={figure} />
 
         <p className="mt-5 text-center font-display text-[1.65rem] leading-tight text-ink">
-          {kanji.meaningsFr[0]}
+          <Tr fr={kanji.meaningsFr[0]} en={kanji.meaningsEn[0]} ja={kanji.meaningsJa[0]} />
         </p>
-        {kanji.meaningsFr.length > 1 ? (
-          <p className="mt-1 text-center text-muted">{kanji.meaningsFr.slice(1).join(" · ")}</p>
+        {kanji.meaningsFr.length > 1 || kanji.meaningsEn.length > 1 || kanji.meaningsJa.length > 1 ? (
+          <p className="mt-1 text-center text-muted">
+            <Tr
+              fr={kanji.meaningsFr.slice(1).join(" · ")}
+              en={kanji.meaningsEn.slice(1).join(" · ")}
+              ja={kanji.meaningsJa.slice(1).join(" · ")}
+            />
+          </p>
         ) : null}
-        <p className="mt-3 text-center text-sm text-muted">{traitLabel(kanji.strokes)}</p>
+        <p className="mt-3 text-center text-sm text-muted">
+          <Tr {...strokePhrase(kanji.strokes)} />
+        </p>
 
         <div className="mt-6 grid grid-cols-2 gap-3">
-          <ReadingBlock label="On" values={kanji.on} />
-          <ReadingBlock label="Kun" values={kanji.kun.map(formatKun)} empty="pas de kun" />
+          <ReadingBlock label={ui.on} values={kanji.on} />
+          <ReadingBlock label={ui.kun} values={kanji.kun.map(formatKun)} empty={ui.noKun} />
         </div>
 
         <section className="mt-8">
-          <h2 className="text-xs font-semibold tracking-[0.16em] text-muted">DÉCOMPOSITION</h2>
+          <h2 className="text-xs font-semibold tracking-[0.16em] text-muted">
+            <Tr {...ui.decomposition} />
+          </h2>
           <div className="mt-3">
             {kanji.structure ? (
               <Decomposition node={kanji.structure} />
             ) : (
               <p className="rounded-3xl border border-dashed border-line bg-card px-4 py-5 text-sm leading-relaxed text-muted">
-                Ce kanji ne se découpe pas en pièces. Le radical ci-dessous est sa clé de dictionnaire.
+                <Tr {...ui.noParts} />
               </p>
             )}
           </div>
@@ -62,25 +84,38 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
                 {form.char}
               </span>
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold tracking-[0.16em] text-seal">RADICAL</p>
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-seal">
+                  <Tr {...ui.radical} />
+                </p>
                 <p className="font-kanji text-lg leading-tight text-ink">{form.nameJa}</p>
                 <p className="text-sm text-ink">
-                  Kangxi n° {radical.kangxi}
-                  <span className="text-muted"> · {radical.meaningFr}</span>
+                  <Tr {...kangxiPhrase(radical.kangxi)} />
+                  <span className="text-muted">
+                    {" · "}
+                    <Tr fr={radical.meaningFr} en={radical.meaningEn} ja={radical.meaningJa} />
+                  </span>
                 </p>
                 <p className="text-xs text-muted">
-                  {(position ?? "clé de dictionnaire") + " · " + traitLabel(radical.strokes)}
+                  <Tr {...placeText} />
+                  {" · "}
+                  <Tr {...strokePhrase(radical.strokes)} />
                 </p>
               </div>
             </div>
             {kanji.radicalNoteFr ? (
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">{kanji.radicalNoteFr}</p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/80">
+                <Tr
+                  fr={kanji.radicalNoteFr}
+                  en={kanji.radicalNoteEn ?? kanji.radicalNoteFr}
+                  ja={kanji.radicalNoteJa ?? kanji.radicalNoteFr}
+                />
+              </p>
             ) : null}
           </section>
         ) : null}
 
         <footer className="mt-8 text-center text-[11px] leading-relaxed text-muted">
-          Tracés{" "}
+          <Tr {...ui.strokesCredit} />{" "}
           <a href="https://kanjivg.tagaini.net" className="underline">
             KanjiVG
           </a>{" "}
@@ -100,13 +135,15 @@ function ReadingBlock({
   values,
   empty,
 }: {
-  label: string;
+  label: { fr: string; en: string; ja: string };
   values: string[];
-  empty?: string;
+  empty?: { fr: string; en: string; ja: string };
 }) {
   return (
     <div className="rounded-3xl border border-line bg-card px-3 py-3">
-      <p className="text-[10px] font-semibold tracking-[0.16em] text-muted">{label.toUpperCase()}</p>
+      <p className="text-[10px] font-semibold tracking-[0.16em] text-muted">
+        <Tr fr={label.fr.toUpperCase()} en={label.en.toUpperCase()} ja={label.ja} />
+      </p>
       {values.length ? (
         <ul className="mt-2 flex flex-col gap-1">
           {values.map((value) => (
@@ -115,9 +152,11 @@ function ReadingBlock({
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="mt-2 text-sm text-muted">{empty}</p>
-      )}
+      ) : empty ? (
+        <p className="mt-2 text-sm text-muted">
+          <Tr {...empty} />
+        </p>
+      ) : null}
     </div>
   );
 }

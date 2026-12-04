@@ -2,16 +2,20 @@
 
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
+import { useLang } from "@/components/language-switch";
+import { Tr } from "@/components/tr";
 import { allKanji } from "@/lib/db";
+import { ui } from "@/lib/i18n";
 import { readingLine } from "@/lib/format";
 import { filterKanji } from "@/lib/search";
 
 export function KanjiSearchList() {
   const kanji = allKanji();
+  const lang = useLang();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
-  const visible = filterKanji(kanji, query);
+  const visible = filterKanji(kanji, query, lang);
 
   return (
     <>
@@ -21,7 +25,7 @@ export function KanjiSearchList() {
         onSubmit={(event) => event.preventDefault()}
       >
         <label htmlFor="kanji-search" className="sr-only">
-          Rechercher un kanji, un radical ou un sens
+          <Tr {...ui.searchLabel} />
         </label>
         <div className="relative">
           <input
@@ -35,14 +39,20 @@ export function KanjiSearchList() {
             spellCheck={false}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Kanji, radical ou sens"
+            placeholder=""
             aria-controls={listId}
             className="h-12 w-full rounded-2xl border border-line bg-card pr-12 pl-4 text-base text-ink outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-seal [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
           />
+          {query ? null : (
+            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-base text-muted">
+              <Tr {...ui.searchPlaceholder} />
+            </span>
+          )}
           {query ? (
             <button
               type="button"
-              aria-label="Effacer"
+              aria-label={ui.clear[lang]}
+              suppressHydrationWarning
               onClick={() => {
                 setQuery("");
                 inputRef.current?.focus();
@@ -60,7 +70,7 @@ export function KanjiSearchList() {
           role="status"
           className="border-t border-line px-5 py-10 text-center text-sm text-muted"
         >
-          Aucun résultat
+          <Tr {...ui.noResults} />
         </p>
       ) : (
         <ul id={listId} className="border-t border-line">
@@ -75,7 +85,7 @@ export function KanjiSearchList() {
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[1.05rem] font-medium text-ink">
-                    {entry.meaningsFr[0]}
+                    <Tr fr={entry.meaningsFr[0]} en={entry.meaningsEn[0]} ja={entry.meaningsJa[0]} />
                   </span>
                   <span className="mt-0.5 block truncate font-kanji text-sm text-muted">
                     {readingLine(entry.on, entry.kun)}

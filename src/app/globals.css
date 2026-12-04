@@ -25,15 +25,31 @@
   --color-desk: var(--desk);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-outfit), var(--font-noto-sans), "Noto Sans CJK JP", sans-serif;
-  --font-kanji: var(--font-noto-serif), "Noto Serif CJK JP", "Droid Sans Fallback", serif;
+  --font-sans: var(--font-outfit), var(--font-noto-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  --font-kanji: var(--font-noto-serif), "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
   --font-display: var(--font-newsreader), var(--font-noto-serif), serif;
 }
 
 body {
   background: var(--desk);
   color: var(--ink);
-  font-family: var(--font-outfit), var(--font-noto-sans), "Noto Sans CJK JP", sans-serif;
+  font-family: var(--font-outfit), var(--font-noto-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+
+html[lang="fr"] [data-i18n="en"],
+html[lang="fr"] [data-i18n="ja"],
+html[lang="en"] [data-i18n="fr"],
+html[lang="en"] [data-i18n="ja"],
+html[lang="ja"] [data-i18n="fr"],
+html[lang="ja"] [data-i18n="en"] {
+  display: none !important;
+}
+
+html[lang="fr"] [data-lang-choice="fr"],
+html[lang="en"] [data-lang-choice="en"],
+html[lang="ja"] [data-lang-choice="ja"] {
+  background: var(--seal);
+  color: white;
 }
 
 .genko {

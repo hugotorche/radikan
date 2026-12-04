@@ -1,4 +1,5 @@
 import raw from "@/data/radikan.json";
+import type { PlaceKey } from "./i18n";
 import type {
   Kanji,
   KanjiComponent,
@@ -50,6 +51,10 @@ export function resolvePart(node: PartNode): ResolvedPart {
     return {
       ref: node.ref,
       char: radicalHit.form.char,
+      nameJa: radicalHit.form.nameJa,
+      meaningFr: radicalHit.radical.meaningFr,
+      meaningEn: radicalHit.radical.meaningEn,
+      meaningJa: radicalHit.radical.meaningJa,
       title: radicalHit.form.nameJa,
       subtitle: radicalHit.radical.meaningFr,
       radical: Boolean(node.radical),
@@ -61,6 +66,10 @@ export function resolvePart(node: PartNode): ResolvedPart {
     return {
       ref: node.ref,
       char: component.char,
+      nameJa: null,
+      meaningFr: component.meaningFr,
+      meaningEn: component.meaningEn,
+      meaningJa: component.meaningJa,
       title: component.meaningFr,
       subtitle: "",
       radical: Boolean(node.radical),
@@ -72,6 +81,10 @@ export function resolvePart(node: PartNode): ResolvedPart {
     return {
       ref: node.ref,
       char: kanji.char,
+      nameJa: null,
+      meaningFr: kanji.meaningsFr[0] ?? node.ref,
+      meaningEn: kanji.meaningsEn[0] ?? node.ref,
+      meaningJa: kanji.meaningsJa[0] ?? node.ref,
       title: kanji.meaningsFr[0] ?? node.ref,
       subtitle: "",
       radical: Boolean(node.radical),
@@ -81,8 +94,8 @@ export function resolvePart(node: PartNode): ResolvedPart {
   throw new Error(`Pièce inconnue : ${node.ref}`);
 }
 
-/** Où se trouve le radical dans la décomposition, en français. */
-export function radicalPosition(kanji: Kanji): string | null {
+/** Where the radical sits in the drawing. Phrases live in the language file. */
+export function radicalPlace(kanji: Kanji): PlaceKey | null {
   if (!kanji.structure) return null;
   return locateRadical(kanji.structure);
 }
@@ -90,15 +103,12 @@ export function radicalPosition(kanji: Kanji): string | null {
 function locateRadical(
   node: PartNode,
   parent?: { layout: "lr" | "tb" | "lb"; index: number },
-): string | null {
+): PlaceKey | null {
   if (!isLayout(node)) {
     if (!node.radical && !node.containsRadical) return null;
-    if (node.containsRadical) {
-      return parent ? `dans la pièce ${sideLabel(parent)}` : "dans le caractère";
-    }
+    if (node.containsRadical) return parent ? insidePlace(sidePlace(parent)) : "inside";
     if (!parent) return null;
-    if (parent.layout === "lb") return "à gauche et en bas";
-    return sideLabel(parent);
+    return sidePlace(parent);
   }
   for (let index = 0; index < node.parts.length; index += 1) {
     const found = locateRadical(node.parts[index], { layout: node.layout, index });
@@ -107,10 +117,19 @@ function locateRadical(
   return null;
 }
 
-function sideLabel(parent: { layout: "lr" | "tb" | "lb"; index: number }) {
-  if (parent.layout === "tb") return parent.index === 0 ? "en haut" : "en bas";
-  if (parent.layout === "lr") return parent.index === 0 ? "à gauche" : "à droite";
-  return "à gauche et en bas";
+function sidePlace(parent: { layout: "lr" | "tb" | "lb"; index: number }): PlaceKey {
+  if (parent.layout === "tb") return parent.index === 0 ? "top" : "bottom";
+  if (parent.layout === "lr") return parent.index === 0 ? "left" : "right";
+  return "left-bottom";
+}
+
+function insidePlace(side: PlaceKey): PlaceKey {
+  if (side === "left") return "inside-left";
+  if (side === "right") return "inside-right";
+  if (side === "top") return "inside-top";
+  if (side === "bottom") return "inside-bottom";
+  if (side === "left-bottom") return "inside-left-bottom";
+  return "inside";
 }
 
 export function radicalFormUsed(kanji: Kanji): RadicalForm | undefined {
@@ -167,6 +186,11 @@ export function validateData(): string[] {
     if (seen.has(kanji.char)) errors.push(`Doublon : ${kanji.char}`);
     seen.add(kanji.char);
     if (!kanji.meaningsFr.length) errors.push(`${kanji.char} : sens manquant`);
+    if (!kanji.meaningsEn.length) errors.push(`${kanji.char} : sens anglais manquant`);
+    if (!kanji.meaningsJa.length) errors.push(`${kanji.char} : sens japonais manquant`);
+    if (kanji.radicalNoteFr && (!kanji.radicalNoteEn || !kanji.radicalNoteJa)) {
+      errors.push(`${kanji.char} : note non traduite`);
+    }
     if (!kanji.on.length) errors.push(`${kanji.char} : lecture on manquante`);
     if (kanji.strokes < 1) errors.push(`${kanji.char} : traits invalides`);
     const radical = radicalById.get(kanji.radicalId);
@@ -188,6 +212,10 @@ export function validateData(): string[] {
     if (!data.kanji.some((kanji) => kanji.radicalId === radical.id)) {
       errors.push(`Radical inutilisé : ${radical.id}`);
     }
+    if (!radical.meaningEn || !radical.meaningJa) errors.push(`Radical non traduit : ${radical.id}`);
+  }
+  for (const component of data.components) {
+    if (!component.meaningEn || !component.meaningJa) errors.push(`Pièce non traduite : ${component.id}`);
   }
   return errors;
 }

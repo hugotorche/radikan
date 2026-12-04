@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLang } from "@/components/language-switch";
+import { Tr } from "@/components/tr";
+import { kangxiPhrase, ui } from "@/lib/i18n";
 import type { KanjiFigure, KanjiZone } from "@/lib/kanji-figure-model";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +13,7 @@ const SEAL = "#c2412d";
 const MUTED = "#b3a89a";
 
 export function KanjiFigure({ kanji, figure }: { kanji: string; figure: KanjiFigure }) {
+  const lang = useLang();
   const [selectedId, setSelectedId] = useState(figure.defaultId);
   const selected = figure.zones.find((zone) => zone.id === selectedId) ?? figure.zones[0];
   const ordered = figure.whole
@@ -19,7 +23,13 @@ export function KanjiFigure({ kanji, figure }: { kanji: string; figure: KanjiFig
   return (
     <div>
       <div className="genko mx-auto aspect-square w-full max-w-[20.5rem] p-2">
-        <svg viewBox="0 0 109 109" className="h-full w-full touch-manipulation" role="group" aria-label={`Dessin de ${kanji}`}>
+        <svg
+          viewBox="0 0 109 109"
+          className="h-full w-full touch-manipulation"
+          role="group"
+          aria-label={`${ui.drawingOf[lang]} ${kanji}`}
+          suppressHydrationWarning
+        >
           {ordered.map((zone) => (
             <ZoneDrawing
               key={zone.id}
@@ -28,12 +38,15 @@ export function KanjiFigure({ kanji, figure }: { kanji: string; figure: KanjiFig
               whole={figure.whole}
               selected={zone.id === selected.id}
               onSelect={() => setSelectedId(zone.id)}
+              lang={lang}
             />
           ))}
         </svg>
       </div>
       {figure.whole ? null : (
-        <p className="mt-3 text-center text-xs text-muted">Touchez une pièce du dessin.</p>
+        <p className="mt-3 text-center text-xs text-muted">
+          <Tr {...ui.touchPart} />
+        </p>
       )}
       <ComponentCard zone={selected} />
     </div>
@@ -46,12 +59,14 @@ function ZoneDrawing({
   whole,
   selected,
   onSelect,
+  lang,
 }: {
   zone: KanjiZone;
   kanji: string;
   whole: boolean;
   selected: boolean;
   onSelect: () => void;
+  lang: "fr" | "en" | "ja";
 }) {
   const color = whole ? INK : selected ? SEAL : MUTED;
   const width = whole ? 3.4 : selected ? 4.4 : 3.1;
@@ -74,7 +89,14 @@ function ZoneDrawing({
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={zone.radical ? `${zone.char}, radical de ${kanji}` : zone.char}
+      aria-label={
+        zone.radical
+          ? lang === "ja"
+            ? `${zone.char}、${kanji}${ui.radicalOf.ja}`
+            : `${zone.char}, ${ui.radicalOf[lang]} ${kanji}`
+          : zone.char
+      }
+      suppressHydrationWarning
       className="cursor-pointer outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal"
       onClick={onSelect}
       onKeyDown={(event) => {
@@ -114,23 +136,32 @@ function ComponentCard({ zone }: { zone: KanjiZone }) {
         </span>
         <div className="min-w-0">
           <p className={cn("text-[10px] font-semibold tracking-[0.16em]", zone.radical ? "text-seal" : "text-muted")}>
-            {zone.radical ? "RADICAL" : "PIÈCE"}
+            <Tr {...(zone.radical ? ui.radical : ui.part)} />
           </p>
           {zone.nameJa ? <p className="font-kanji text-lg leading-tight text-ink">{zone.nameJa}</p> : null}
           <p className="text-sm text-ink">
             {zone.kangxi != null ? (
               <>
-                Kangxi n° {zone.kangxi}
-                <span className="text-muted"> · {zone.meaningFr}</span>
+                <Tr {...kangxiPhrase(zone.kangxi)} />
+                <span className="text-muted">
+                  {" · "}
+                  <Tr fr={zone.meaningFr} en={zone.meaningEn} ja={zone.meaningJa} />
+                </span>
               </>
             ) : (
-              zone.meaningFr
+              <Tr fr={zone.meaningFr} en={zone.meaningEn} ja={zone.meaningJa} />
             )}
           </p>
         </div>
       </div>
-      {zone.note ? <p className="mt-3 text-sm leading-relaxed text-ink/80">{zone.note}</p> : null}
-      <h2 className="mt-4 text-sm font-medium text-ink">Autres kanji avec ce composant</h2>
+      {zone.noteFr ? (
+        <p className="mt-3 text-sm leading-relaxed text-ink/80">
+          <Tr fr={zone.noteFr} en={zone.noteEn ?? zone.noteFr} ja={zone.noteJa ?? zone.noteFr} />
+        </p>
+      ) : null}
+      <h2 className="mt-4 text-sm font-medium text-ink">
+        <Tr {...ui.otherKanji} />
+      </h2>
       {zone.others.length ? (
         <ul className="mt-2 flex flex-col gap-2">
           {zone.others.map((other) => (
@@ -140,13 +171,17 @@ function ComponentCard({ zone }: { zone: KanjiZone }) {
                 className="flex min-h-11 items-center gap-3 rounded-2xl border border-line bg-card px-3 py-2 transition-colors hover:bg-seal-soft"
               >
                 <span className="font-kanji text-2xl text-ink">{other.char}</span>
-                <span className="text-sm text-ink">{other.meaning}</span>
+                <span className="text-sm text-ink">
+                  <Tr fr={other.meaningFr} en={other.meaningEn} ja={other.meaningJa} />
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-sm text-muted">Aucun autre kanji de la liste.</p>
+        <p className="mt-2 text-sm text-muted">
+          <Tr {...ui.noOtherKanji} />
+        </p>
       )}
     </section>
   );

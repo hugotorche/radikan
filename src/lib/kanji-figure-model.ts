@@ -4,11 +4,15 @@ export type KanjiZone = {
   char: string;
   nameJa: string | null;
   meaningFr: string;
+  meaningEn: string;
+  meaningJa: string;
   kangxi: number | null;
   radical: boolean;
   containsRadical: boolean;
-  note: string | null;
-  others: { char: string; meaning: string }[];
+  noteFr: string | null;
+  noteEn: string | null;
+  noteJa: string | null;
+  others: { char: string; meaningFr: string; meaningEn: string; meaningJa: string }[];
 };
 
 export type KanjiFigure = {

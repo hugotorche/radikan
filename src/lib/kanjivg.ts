@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { allKanji, getRadical, isLayout, resolvePart } from "@/lib/db";
+import { ui } from "@/lib/i18n";
 import type { KanjiFigure, KanjiZone } from "@/lib/kanji-figure-model";
 import type { Kanji, PartNode } from "@/lib/types";
 
@@ -87,7 +88,12 @@ function othersSharing(kanji: Kanji, ref: string, radical: boolean): KanjiZone["
       const sameRadical = radical && other.radicalId === kanji.radicalId;
       return sameRef || sameRadical;
     })
-    .map((other) => ({ char: other.char, meaning: other.meaningsFr[0] ?? "" }));
+    .map((other) => ({
+      char: other.char,
+      meaningFr: other.meaningsFr[0] ?? "",
+      meaningEn: other.meaningsEn[0] ?? "",
+      meaningJa: other.meaningsJa[0] ?? "",
+    }));
 }
 
 function zoneFromPart(kanji: Kanji, part: PartNode, paths: string[]): KanjiZone {
@@ -101,11 +107,15 @@ function zoneFromPart(kanji: Kanji, part: PartNode, paths: string[]): KanjiZone 
     paths,
     char: resolved.char,
     nameJa: form?.nameJa ?? (isRadicalPiece ? (radicalEntry?.nameJa ?? null) : null),
-    meaningFr: isRadicalPiece ? (radicalEntry?.meaningFr ?? resolved.subtitle) : resolved.subtitle || resolved.title,
+    meaningFr: resolved.meaningFr,
+    meaningEn: resolved.meaningEn,
+    meaningJa: resolved.meaningJa,
     kangxi: isRadicalPiece ? (radicalEntry?.kangxi ?? null) : null,
     radical: isRadicalPiece,
     containsRadical: Boolean(part.containsRadical),
-    note: part.containsRadical ? (kanji.radicalNoteFr ?? null) : null,
+    noteFr: part.containsRadical ? (kanji.radicalNoteFr ?? null) : null,
+    noteEn: part.containsRadical ? (kanji.radicalNoteEn ?? null) : null,
+    noteJa: part.containsRadical ? (kanji.radicalNoteJa ?? null) : null,
     others: othersSharing(kanji, part.ref, isRadicalPiece),
   };
 }
@@ -119,16 +129,23 @@ function wholeFigure(kanji: Kanji, paths: string[]): KanjiFigure {
     char: form?.char ?? kanji.char,
     nameJa: form?.nameJa ?? radical?.nameJa ?? null,
     meaningFr: radical?.meaningFr ?? kanji.meaningsFr[0] ?? "",
+    meaningEn: radical?.meaningEn ?? kanji.meaningsEn[0] ?? "",
+    meaningJa: radical?.meaningJa ?? kanji.meaningsJa[0] ?? "",
     kangxi: radical?.kangxi ?? null,
     radical: true,
     containsRadical: false,
-    note:
-      kanji.radicalNoteFr ??
-      "Ce radical est la clé de dictionnaire : le dessin n'est pas découpé en pièces.",
+    noteFr: kanji.radicalNoteFr ?? ui.wholeNote.fr,
+    noteEn: kanji.radicalNoteEn ?? ui.wholeNote.en,
+    noteJa: kanji.radicalNoteJa ?? ui.wholeNote.ja,
     others: radical
       ? allKanji()
           .filter((other) => other.char !== kanji.char && other.radicalId === kanji.radicalId)
-          .map((other) => ({ char: other.char, meaning: other.meaningsFr[0] ?? "" }))
+          .map((other) => ({
+            char: other.char,
+            meaningFr: other.meaningsFr[0] ?? "",
+            meaningEn: other.meaningsEn[0] ?? "",
+            meaningJa: other.meaningsJa[0] ?? "",
+          }))
       : [],
   };
   return { whole: true, zones: [zone], defaultId: zone.id };
