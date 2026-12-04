@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { Decomposition } from "@/components/decomposition";
+import { KanjiFigure } from "@/components/kanji-figure";
 import { Button } from "@/components/ui/button";
 import { getRadical, radicalFormUsed, radicalPosition } from "@/lib/db";
+import { buildFigure } from "@/lib/kanjivg";
 import { formatKun, traitLabel } from "@/lib/format";
 import type { Kanji } from "@/lib/types";
 
@@ -10,6 +12,7 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
   const radical = getRadical(kanji.radicalId);
   const form = radicalFormUsed(kanji);
   const position = radicalPosition(kanji);
+  const figure = buildFigure(kanji);
 
   return (
     <article className="pb-[max(2.5rem,env(safe-area-inset-bottom))]">
@@ -23,9 +26,8 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
       </header>
 
       <div className="px-5">
-        <div className="genko mx-auto grid size-44 place-items-center">
-          <h1 className="font-kanji text-[6.75rem] leading-none text-ink">{kanji.char}</h1>
-        </div>
+        <h1 className="sr-only">{kanji.char}</h1>
+        <KanjiFigure kanji={kanji.char} figure={figure} />
 
         <p className="mt-5 text-center font-display text-[1.65rem] leading-tight text-ink">
           {kanji.meaningsFr[0]}
@@ -76,6 +78,18 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
             ) : null}
           </section>
         ) : null}
+
+        <footer className="mt-8 text-center text-[11px] leading-relaxed text-muted">
+          Tracés{" "}
+          <a href="https://kanjivg.tagaini.net" className="underline">
+            KanjiVG
+          </a>{" "}
+          (Ulrich Apel),{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">
+            CC BY-SA 3.0
+          </a>
+          .
+        </footer>
       </div>
     </article>
   );

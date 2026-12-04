@@ -1,0 +1,153 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import type { KanjiFigure, KanjiZone } from "@/lib/kanji-figure-model";
+import { cn } from "@/lib/utils";
+
+const INK = "#1c1917";
+const SEAL = "#c2412d";
+const MUTED = "#b3a89a";
+
+export function KanjiFigure({ kanji, figure }: { kanji: string; figure: KanjiFigure }) {
+  const [selectedId, setSelectedId] = useState(figure.defaultId);
+  const selected = figure.zones.find((zone) => zone.id === selectedId) ?? figure.zones[0];
+  const ordered = figure.whole
+    ? figure.zones
+    : [...figure.zones.filter((zone) => zone.id !== selected.id), selected];
+
+  return (
+    <div>
+      <div className="genko mx-auto aspect-square w-full max-w-[20.5rem] p-2">
+        <svg viewBox="0 0 109 109" className="h-full w-full touch-manipulation" role="group" aria-label={`Dessin de ${kanji}`}>
+          {ordered.map((zone) => (
+            <ZoneDrawing
+              key={zone.id}
+              zone={zone}
+              kanji={kanji}
+              whole={figure.whole}
+              selected={zone.id === selected.id}
+              onSelect={() => setSelectedId(zone.id)}
+            />
+          ))}
+        </svg>
+      </div>
+      {figure.whole ? null : (
+        <p className="mt-3 text-center text-xs text-muted">Touchez une pièce du dessin.</p>
+      )}
+      <ComponentCard zone={selected} />
+    </div>
+  );
+}
+
+function ZoneDrawing({
+  zone,
+  kanji,
+  whole,
+  selected,
+  onSelect,
+}: {
+  zone: KanjiZone;
+  kanji: string;
+  whole: boolean;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  const color = whole ? INK : selected ? SEAL : MUTED;
+  const width = whole ? 3.4 : selected ? 4.4 : 3.1;
+  const paths = zone.paths.map((d, index) => (
+    <path
+      key={`stroke-${index}`}
+      d={d}
+      fill="none"
+      stroke={color}
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ));
+
+  if (whole) return <g>{paths}</g>;
+
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      aria-label={zone.radical ? `${zone.char}, radical de ${kanji}` : zone.char}
+      className="cursor-pointer outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seal"
+      onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect();
+        }
+      }}
+    >
+      {zone.paths.map((d, index) => (
+        <path
+          key={`hit-${index}`}
+          d={d}
+          fill="none"
+          stroke="transparent"
+          strokeWidth={22}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+      {paths}
+    </g>
+  );
+}
+
+function ComponentCard({ zone }: { zone: KanjiZone }) {
+  return (
+    <section aria-live="polite" className={cn("mt-4 rounded-3xl border px-4 py-4", zone.radical || zone.containsRadical ? "border-seal/30 bg-seal-soft" : "border-line bg-card")}>
+      <div className="flex items-center gap-4">
+        <span
+          className={cn(
+            "grid size-16 shrink-0 place-items-center rounded-2xl bg-card font-kanji text-4xl shadow-[inset_0_0_0_1px_var(--line)]",
+            zone.radical || zone.containsRadical ? "text-seal" : "text-ink",
+          )}
+        >
+          {zone.char}
+        </span>
+        <div className="min-w-0">
+          <p className={cn("text-[10px] font-semibold tracking-[0.16em]", zone.radical ? "text-seal" : "text-muted")}>
+            {zone.radical ? "RADICAL" : "PIÈCE"}
+          </p>
+          {zone.nameJa ? <p className="font-kanji text-lg leading-tight text-ink">{zone.nameJa}</p> : null}
+          <p className="text-sm text-ink">
+            {zone.kangxi != null ? (
+              <>
+                Kangxi n° {zone.kangxi}
+                <span className="text-muted"> · {zone.meaningFr}</span>
+              </>
+            ) : (
+              zone.meaningFr
+            )}
+          </p>
+        </div>
+      </div>
+      {zone.note ? <p className="mt-3 text-sm leading-relaxed text-ink/80">{zone.note}</p> : null}
+      <h2 className="mt-4 text-sm font-medium text-ink">Autres kanji avec ce composant</h2>
+      {zone.others.length ? (
+        <ul className="mt-2 flex flex-col gap-2">
+          {zone.others.map((other) => (
+            <li key={other.char}>
+              <Link
+                href={`/kanji/${encodeURIComponent(other.char)}`}
+                className="flex min-h-11 items-center gap-3 rounded-2xl border border-line bg-card px-3 py-2 transition-colors hover:bg-seal-soft"
+              >
+                <span className="font-kanji text-2xl text-ink">{other.char}</span>
+                <span className="text-sm text-ink">{other.meaning}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-sm text-muted">Aucun autre kanji de la liste.</p>
+      )}
+    </section>
+  );
+}
