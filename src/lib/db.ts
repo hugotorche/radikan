@@ -1,4 +1,4 @@
-import raw from "@/data/radikan.json";
+import raw from "@/data/index.json";
 import type { PlaceKey } from "./i18n";
 import type {
   Kanji,
@@ -10,7 +10,88 @@ import type {
   ResolvedPart,
 } from "./types";
 
-const data = raw as RadikanData;
+type CompactIndex = {
+  radicals: {
+    id: string;
+    n: number;
+    c: string;
+    y: string;
+    fr: string;
+    en: string;
+    ja: string;
+    s: number;
+    f: { id: string; c: string; y: string }[];
+  }[];
+  components: { id: string; c: string; fr: string; en: string; ja: string }[];
+  kanji: {
+    c: string;
+    lv: number | null;
+    fr: string[];
+    en: string[];
+    ja: string[];
+    on: string[];
+    kun: string[];
+    s: number;
+    g: number | null;
+    r: string;
+    st: { l: "lr" | "tb" | "lb"; p: [string, number][] } | null;
+    nf?: string;
+    ne?: string;
+    nj?: string;
+  }[];
+};
+
+function expand(index: CompactIndex): RadikanData {
+  const radicals: Radical[] = index.radicals.map((radical) => ({
+    id: radical.id,
+    kangxi: radical.n,
+    kangxiChar: radical.c,
+    nameJa: radical.y,
+    meaningFr: radical.fr,
+    meaningEn: radical.en,
+    meaningJa: radical.ja,
+    strokes: radical.s,
+    forms: radical.f.map((form) => ({
+      id: form.id,
+      char: form.c,
+      nameJa: form.y,
+      place: "",
+    })),
+  }));
+  const components: KanjiComponent[] = index.components.map((component) => ({
+    id: component.id,
+    char: component.c,
+    meaningFr: component.fr,
+    meaningEn: component.en,
+    meaningJa: component.ja,
+  }));
+  const kanji: Kanji[] = index.kanji.map((row) => ({
+    char: row.c,
+    meaningsFr: row.fr,
+    meaningsEn: row.en,
+    meaningsJa: row.ja,
+    on: row.on,
+    kun: row.kun,
+    strokes: row.s,
+    grade: row.g,
+    jlpt: row.lv,
+    radicalId: row.r,
+    structure: row.st
+      ? {
+          layout: row.st.l,
+          parts: row.st.p.map(([ref, flag]) => ({
+            ref,
+            ...(flag === 1 ? { radical: true } : {}),
+            ...(flag === 2 ? { containsRadical: true } : {}),
+          })),
+        }
+      : null,
+    ...(row.nf ? { radicalNoteFr: row.nf, radicalNoteEn: row.ne, radicalNoteJa: row.nj } : {}),
+  }));
+  return { version: 1, radicals, components, kanji };
+}
+
+const data = expand(raw as CompactIndex);
 
 const radicalById = new Map(data.radicals.map((radical) => [radical.id, radical]));
 const formById = new Map<string, { radical: Radical; form: RadicalForm }>();
@@ -177,9 +258,9 @@ export const STUDY_KANJI = [
 
 export function validateData(): string[] {
   const errors: string[] = [];
-  const chars = data.kanji.map((kanji) => kanji.char);
-  if (chars.join("") !== STUDY_KANJI.join("")) {
-    errors.push(`La liste doit être exactement : ${STUDY_KANJI.join(" ")}`);
+  const chars = new Set(data.kanji.map((kanji) => kanji.char));
+  for (const char of STUDY_KANJI) {
+    if (!chars.has(char)) errors.push(`Kanji d'origine manquant : ${char}`);
   }
   const seen = new Set<string>();
   for (const kanji of data.kanji) {
@@ -191,7 +272,7 @@ export function validateData(): string[] {
     if (kanji.radicalNoteFr && (!kanji.radicalNoteEn || !kanji.radicalNoteJa)) {
       errors.push(`${kanji.char} : note non traduite`);
     }
-    if (!kanji.on.length) errors.push(`${kanji.char} : lecture on manquante`);
+    if (!kanji.on.length && !kanji.kun.length) errors.push(`${kanji.char} : aucune lecture`);
     if (kanji.strokes < 1) errors.push(`${kanji.char} : traits invalides`);
     const radical = radicalById.get(kanji.radicalId);
     if (!radical) errors.push(`${kanji.char} : radical inconnu ${kanji.radicalId}`);

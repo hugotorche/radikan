@@ -1,20 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/language-switch";
 import { Tr } from "@/components/tr";
+import { basePath } from "@/lib/base-path";
 import { kangxiPhrase, ui } from "@/lib/i18n";
-import type { KanjiFigure, KanjiZone } from "@/lib/kanji-figure-model";
+import type { KanjiFigure as KanjiFigureModel, KanjiZone } from "@/lib/kanji-figure-model";
+import { buildFigure, kanjiSvgCode } from "@/lib/kanjivg";
+import type { Kanji } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const INK = "#1c1917";
 const SEAL = "#c2412d";
 const MUTED = "#b3a89a";
 
-export function KanjiFigure({ kanji, figure }: { kanji: string; figure: KanjiFigure }) {
+export function KanjiFigure({ kanji }: { kanji: Kanji }) {
   const lang = useLang();
-  const [selectedId, setSelectedId] = useState(figure.defaultId);
+  const [figure, setFigure] = useState<KanjiFigureModel | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  useEffect(() => {
+    const code = kanjiSvgCode(kanji.char);
+    let cancelled = false;
+    setFigure(null);
+    setSelectedId(null);
+    fetch(`${basePath}/kanjivg/${code}.svg`)
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.text();
+      })
+      .then((svg) => {
+        if (cancelled) return;
+        const next = buildFigure(kanji, svg);
+        setFigure(next);
+        setSelectedId(next.defaultId);
+      })
+      .catch(() => {
+        if (!cancelled) setFigure(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [kanji]);
+  if (!figure || !selectedId) {
+    return (
+      <div>
+        <div className="genko mx-auto grid aspect-square w-full max-w-[20.5rem] place-items-center">
+          <span className="font-kanji text-[6.75rem] leading-none text-ink">{kanji.char}</span>
+        </div>
+        <ComponentCard zone={textZone(kanji)} />
+      </div>
+    );
+  }
   const selected = figure.zones.find((zone) => zone.id === selectedId) ?? figure.zones[0];
   const ordered = figure.whole
     ? figure.zones
@@ -34,7 +71,7 @@ export function KanjiFigure({ kanji, figure }: { kanji: string; figure: KanjiFig
             <ZoneDrawing
               key={zone.id}
               zone={zone}
-              kanji={kanji}
+              kanji={kanji.char}
               whole={figure.whole}
               selected={zone.id === selected.id}
               onSelect={() => setSelectedId(zone.id)}
@@ -120,6 +157,25 @@ function ZoneDrawing({
       {paths}
     </g>
   );
+}
+
+function textZone(kanji: Kanji): KanjiZone {
+  return {
+    id: "pending",
+    paths: [],
+    char: kanji.char,
+    nameJa: null,
+    meaningFr: kanji.meaningsFr[0] ?? "",
+    meaningEn: kanji.meaningsEn[0] ?? "",
+    meaningJa: kanji.meaningsJa[0] ?? "",
+    kangxi: null,
+    radical: false,
+    containsRadical: false,
+    noteFr: null,
+    noteEn: null,
+    noteJa: null,
+    others: [],
+  };
 }
 
 function ComponentCard({ zone }: { zone: KanjiZone }) {

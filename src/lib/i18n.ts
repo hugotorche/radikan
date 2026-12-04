@@ -22,9 +22,14 @@ export type PlaceKey =
 export const ui = {
   study: { fr: "ÉTUDE", en: "STUDY", ja: "学習" },
   listIntro: {
-    fr: "Dix-sept kanji, lus par leurs pièces. Le radical est en rouge.",
-    en: "Seventeen kanji, read by their parts. The radical is in red.",
-    ja: "十七の漢字を、部品で読む。部首は赤。",
+    fr: "Des kanji, lus par leurs pièces. Le radical est en rouge.",
+    en: "Kanji, read by their parts. The radical is in red.",
+    ja: "漢字を、部品で読む。部首は赤。",
+  },
+  sources: {
+    fr: "Sens : EDRDG (KANJIDIC2, JMdict), CC BY-SA 4.0. Niveaux : Jonathan Waller, CC BY.",
+    en: "Meanings: EDRDG (KANJIDIC2, JMdict), CC BY-SA 4.0. Levels: Jonathan Waller, CC BY.",
+    ja: "語義：EDRDG（KANJIDIC2、JMdict）、CC BY-SA 4.0。級：Jonathan Waller、CC BY。",
   },
   searchLabel: {
     fr: "Rechercher un kanji, un radical ou un sens",
@@ -80,9 +85,9 @@ export const ui = {
     ja: "この漢字は一覧にありません。",
   },
   notFoundBody: {
-    fr: "Les dix-sept fiches de cette version sont sur l'accueil.",
-    en: "The seventeen entries in this version are on the home page.",
-    ja: "この版の十七字は最初のページにある。",
+    fr: "Les fiches de cette version sont sur l'accueil.",
+    en: "The entries in this version are on the home page.",
+    ja: "この版の漢字は最初のページにある。",
   },
   language: { fr: "Langue", en: "Language", ja: "言語" },
   drawingOf: { fr: "Dessin de", en: "Drawing of", ja: "字形：" },

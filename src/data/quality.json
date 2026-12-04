@@ -1,0 +1,1240 @@
+{
+  "kanji": 614,
+  "byLevel": {
+    "5": 79,
+    "4": 166,
+    "3": 367,
+    "2": 2,
+    "1": 0
+  },
+  "words": {
+    "attachments": 31689,
+    "uniqueExpressions": 24313,
+    "jlpt": {
+      "N5": 905,
+      "N4": 742,
+      "N3": 2140
+    },
+    "otherCommon": 27902,
+    "missingFrench": 17861,
+    "max": 130,
+    "median": 46,
+    "capped": [
+      {
+        "char": "明",
+        "kept": 80,
+        "dropped": 6
+      },
+      {
+        "char": "言",
+        "kept": 80,
+        "dropped": 69
+      },
+      {
+        "char": "方",
+        "kept": 80,
+        "dropped": 47
+      },
+      {
+        "char": "手",
+        "kept": 80,
+        "dropped": 230
+      },
+      {
+        "char": "世",
+        "kept": 80,
+        "dropped": 2
+      },
+      {
+        "char": "事",
+        "kept": 80,
+        "dropped": 73
+      },
+      {
+        "char": "知",
+        "kept": 80,
+        "dropped": 1
+      },
+      {
+        "char": "風",
+        "kept": 80,
+        "dropped": 39
+      },
+      {
+        "char": "度",
+        "kept": 80,
+        "dropped": 9
+      },
+      {
+        "char": "物",
+        "kept": 80,
+        "dropped": 157
+      },
+      {
+        "char": "切",
+        "kept": 80,
+        "dropped": 149
+      },
+      {
+        "char": "新",
+        "kept": 80,
+        "dropped": 29
+      },
+      {
+        "char": "通",
+        "kept": 80,
+        "dropped": 35
+      },
+      {
+        "char": "家",
+        "kept": 80,
+        "dropped": 49
+      },
+      {
+        "char": "用",
+        "kept": 80,
+        "dropped": 34
+      },
+      {
+        "char": "意",
+        "kept": 80,
+        "dropped": 13
+      },
+      {
+        "char": "者",
+        "kept": 80,
+        "dropped": 82
+      },
+      {
+        "char": "力",
+        "kept": 80,
+        "dropped": 52
+      },
+      {
+        "char": "空",
+        "kept": 80,
+        "dropped": 1
+      },
+      {
+        "char": "体",
+        "kept": 80,
+        "dropped": 45
+      },
+      {
+        "char": "心",
+        "kept": 80,
+        "dropped": 66
+      },
+      {
+        "char": "地",
+        "kept": 80,
+        "dropped": 116
+      },
+      {
+        "char": "売",
+        "kept": 80,
+        "dropped": 25
+      },
+      {
+        "char": "業",
+        "kept": 80,
+        "dropped": 35
+      },
+      {
+        "char": "会",
+        "kept": 80,
+        "dropped": 95
+      },
+      {
+        "char": "理",
+        "kept": 80,
+        "dropped": 26
+      },
+      {
+        "char": "場",
+        "kept": 80,
+        "dropped": 38
+      },
+      {
+        "char": "口",
+        "kept": 80,
+        "dropped": 35
+      },
+      {
+        "char": "同",
+        "kept": 80,
+        "dropped": 28
+      },
+      {
+        "char": "色",
+        "kept": 80,
+        "dropped": 7
+      },
+      {
+        "char": "動",
+        "kept": 80,
+        "dropped": 23
+      },
+      {
+        "char": "持",
+        "kept": 80,
+        "dropped": 22
+      },
+      {
+        "char": "作",
+        "kept": 80,
+        "dropped": 20
+      },
+      {
+        "char": "足",
+        "kept": 80,
+        "dropped": 2
+      },
+      {
+        "char": "発",
+        "kept": 80,
+        "dropped": 45
+      },
+      {
+        "char": "不",
+        "kept": 80,
+        "dropped": 110
+      },
+      {
+        "char": "代",
+        "kept": 80,
+        "dropped": 24
+      },
+      {
+        "char": "着",
+        "kept": 80,
+        "dropped": 6
+      },
+      {
+        "char": "文",
+        "kept": 80,
+        "dropped": 53
+      },
+      {
+        "char": "立",
+        "kept": 80,
+        "dropped": 179
+      },
+      {
+        "char": "目",
+        "kept": 80,
+        "dropped": 84
+      },
+      {
+        "char": "海",
+        "kept": 80,
+        "dropped": 4
+      },
+      {
+        "char": "道",
+        "kept": 80,
+        "dropped": 35
+      },
+      {
+        "char": "主",
+        "kept": 80,
+        "dropped": 61
+      },
+      {
+        "char": "重",
+        "kept": 80,
+        "dropped": 17
+      },
+      {
+        "char": "社",
+        "kept": 80,
+        "dropped": 16
+      },
+      {
+        "char": "自",
+        "kept": 80,
+        "dropped": 72
+      },
+      {
+        "char": "公",
+        "kept": 80,
+        "dropped": 27
+      },
+      {
+        "char": "有",
+        "kept": 80,
+        "dropped": 7
+      },
+      {
+        "char": "白",
+        "kept": 80,
+        "dropped": 10
+      },
+      {
+        "char": "間",
+        "kept": 80,
+        "dropped": 61
+      },
+      {
+        "char": "人",
+        "kept": 80,
+        "dropped": 291
+      },
+      {
+        "char": "何",
+        "kept": 80,
+        "dropped": 9
+      },
+      {
+        "char": "子",
+        "kept": 80,
+        "dropped": 124
+      },
+      {
+        "char": "金",
+        "kept": 80,
+        "dropped": 79
+      },
+      {
+        "char": "見",
+        "kept": 80,
+        "dropped": 139
+      },
+      {
+        "char": "上",
+        "kept": 80,
+        "dropped": 197
+      },
+      {
+        "char": "先",
+        "kept": 80,
+        "dropped": 39
+      },
+      {
+        "char": "前",
+        "kept": 80,
+        "dropped": 61
+      },
+      {
+        "char": "大",
+        "kept": 80,
+        "dropped": 210
+      },
+      {
+        "char": "生",
+        "kept": 80,
+        "dropped": 135
+      },
+      {
+        "char": "日",
+        "kept": 80,
+        "dropped": 201
+      },
+      {
+        "char": "天",
+        "kept": 80,
+        "dropped": 11
+      },
+      {
+        "char": "気",
+        "kept": 80,
+        "dropped": 153
+      },
+      {
+        "char": "中",
+        "kept": 80,
+        "dropped": 128
+      },
+      {
+        "char": "食",
+        "kept": 80,
+        "dropped": 30
+      },
+      {
+        "char": "出",
+        "kept": 80,
+        "dropped": 278
+      },
+      {
+        "char": "外",
+        "kept": 80,
+        "dropped": 50
+      },
+      {
+        "char": "下",
+        "kept": 80,
+        "dropped": 105
+      },
+      {
+        "char": "語",
+        "kept": 80,
+        "dropped": 4
+      },
+      {
+        "char": "長",
+        "kept": 80,
+        "dropped": 44
+      },
+      {
+        "char": "国",
+        "kept": 80,
+        "dropped": 127
+      },
+      {
+        "char": "書",
+        "kept": 80,
+        "dropped": 106
+      },
+      {
+        "char": "後",
+        "kept": 80,
+        "dropped": 27
+      },
+      {
+        "char": "行",
+        "kept": 80,
+        "dropped": 121
+      },
+      {
+        "char": "名",
+        "kept": 80,
+        "dropped": 57
+      },
+      {
+        "char": "入",
+        "kept": 80,
+        "dropped": 144
+      },
+      {
+        "char": "学",
+        "kept": 80,
+        "dropped": 108
+      },
+      {
+        "char": "水",
+        "kept": 80,
+        "dropped": 121
+      },
+      {
+        "char": "一",
+        "kept": 80,
+        "dropped": 328
+      },
+      {
+        "char": "月",
+        "kept": 80,
+        "dropped": 28
+      },
+      {
+        "char": "時",
+        "kept": 80,
+        "dropped": 52
+      },
+      {
+        "char": "年",
+        "kept": 80,
+        "dropped": 86
+      },
+      {
+        "char": "二",
+        "kept": 80,
+        "dropped": 35
+      },
+      {
+        "char": "本",
+        "kept": 80,
+        "dropped": 102
+      },
+      {
+        "char": "木",
+        "kept": 80,
+        "dropped": 10
+      },
+      {
+        "char": "高",
+        "kept": 80,
+        "dropped": 50
+      },
+      {
+        "char": "山",
+        "kept": 80,
+        "dropped": 37
+      },
+      {
+        "char": "電",
+        "kept": 80,
+        "dropped": 6
+      },
+      {
+        "char": "小",
+        "kept": 80,
+        "dropped": 64
+      },
+      {
+        "char": "三",
+        "kept": 80,
+        "dropped": 25
+      },
+      {
+        "char": "化",
+        "kept": 80,
+        "dropped": 29
+      },
+      {
+        "char": "産",
+        "kept": 80,
+        "dropped": 18
+      },
+      {
+        "char": "付",
+        "kept": 80,
+        "dropped": 112
+      },
+      {
+        "char": "落",
+        "kept": 80,
+        "dropped": 22
+      },
+      {
+        "char": "数",
+        "kept": 80,
+        "dropped": 26
+      },
+      {
+        "char": "内",
+        "kept": 80,
+        "dropped": 65
+      },
+      {
+        "char": "所",
+        "kept": 80,
+        "dropped": 59
+      },
+      {
+        "char": "取",
+        "kept": 80,
+        "dropped": 158
+      },
+      {
+        "char": "実",
+        "kept": 80,
+        "dropped": 24
+      },
+      {
+        "char": "性",
+        "kept": 80,
+        "dropped": 27
+      },
+      {
+        "char": "法",
+        "kept": 80,
+        "dropped": 54
+      },
+      {
+        "char": "機",
+        "kept": 80,
+        "dropped": 32
+      },
+      {
+        "char": "合",
+        "kept": 80,
+        "dropped": 228
+      },
+      {
+        "char": "流",
+        "kept": 80,
+        "dropped": 19
+      },
+      {
+        "char": "戦",
+        "kept": 80,
+        "dropped": 47
+      },
+      {
+        "char": "打",
+        "kept": 80,
+        "dropped": 38
+      },
+      {
+        "char": "直",
+        "kept": 80,
+        "dropped": 19
+      },
+      {
+        "char": "定",
+        "kept": 80,
+        "dropped": 29
+      },
+      {
+        "char": "込",
+        "kept": 80,
+        "dropped": 113
+      },
+      {
+        "char": "成",
+        "kept": 80,
+        "dropped": 5
+      },
+      {
+        "char": "民",
+        "kept": 80,
+        "dropped": 11
+      },
+      {
+        "char": "部",
+        "kept": 80,
+        "dropped": 8
+      },
+      {
+        "char": "回",
+        "kept": 80,
+        "dropped": 16
+      },
+      {
+        "char": "面",
+        "kept": 80,
+        "dropped": 24
+      },
+      {
+        "char": "引",
+        "kept": 80,
+        "dropped": 113
+      },
+      {
+        "char": "当",
+        "kept": 80,
+        "dropped": 38
+      },
+      {
+        "char": "神",
+        "kept": 80,
+        "dropped": 2
+      },
+      {
+        "char": "差",
+        "kept": 80,
+        "dropped": 2
+      },
+      {
+        "char": "押",
+        "kept": 80,
+        "dropped": 5
+      },
+      {
+        "char": "原",
+        "kept": 80,
+        "dropped": 1
+      },
+      {
+        "char": "受",
+        "kept": 80,
+        "dropped": 10
+      }
+    ]
+  },
+  "limits": {
+    "missingSvg": [],
+    "missingFrench": [],
+    "missingJaKeyword": [
+      "候",
+      "勉",
+      "婚",
+      "婦",
+      "完",
+      "官",
+      "容",
+      "師",
+      "意",
+      "昨",
+      "曜",
+      "校",
+      "漢",
+      "社",
+      "究",
+      "給",
+      "規",
+      "談",
+      "議",
+      "院",
+      "電",
+      "館",
+      "験"
+    ],
+    "wholeDrawing": [
+      {
+        "char": "一",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "七",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "万",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "上",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "下",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "不",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "世",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "両",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "中",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "乗",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "九",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "事",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "互",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "五",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "亡",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "人",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "入",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "内",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "円",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "出",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "力",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "医",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "十",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "半",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "原",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "友",
+        "reason": "positions ['kamae', 'kamaec']"
+      },
+      {
+        "char": "反",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "口",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "右",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "同",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "向",
+        "reason": "positions ['kamae', 'kamaec']"
+      },
+      {
+        "char": "君",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "問",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "四",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "回",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "因",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "困",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "図",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "国",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "園",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "土",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "在",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "夕",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "大",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "夫",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "失",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "女",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "子",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "存",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "小",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "少",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "局",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "居",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "屋",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "山",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "川",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "工",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "左",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "差",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "席",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "平",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "年",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "幸",
+        "reason": "positions ['top', None]"
+      },
+      {
+        "char": "幾",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "広",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "店",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "度",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "座",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "庭",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "式",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "心",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "必",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "成",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "戻",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "手",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "才",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "日",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "昼",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "曜",
+        "reason": "no kanji group"
+      },
+      {
+        "char": "曲",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "更",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "月",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "有",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "木",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "未",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "末",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "本",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "束",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "来",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "東",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "果",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "止",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "正",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "歳",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "死",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "母",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "民",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "気",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "水",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "火",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "牛",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "犬",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "王",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "生",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "産",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "用",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "田",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "由",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "申",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "画",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "疲",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "病",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "痛",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "目",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "直",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "着",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "石",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "米",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "老",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "考",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "者",
+        "reason": "positions ['tare', 'tarec']"
+      },
+      {
+        "char": "耳",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "聞",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "肉",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "自",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "良",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "術",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "西",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "言",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "車",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "重",
+        "reason": "positions [None, None]"
+      },
+      {
+        "char": "長",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "閉",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "開",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "間",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "関",
+        "reason": "positions ['kamae', None]"
+      },
+      {
+        "char": "雨",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "面",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "風",
+        "reason": "positions ['kamae', 'kamaec']"
+      },
+      {
+        "char": "飛",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "食",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "馬",
+        "reason": "not two top-level groups"
+      },
+      {
+        "char": "鳥",
+        "reason": "not two top-level groups"
+      }
+    ],
+    "radicalNameIsReading": []
+  },
+  "wholeDrawingCount": 143
+}

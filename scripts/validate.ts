@@ -1,5 +1,7 @@
 import { allKanji, getKanji, radicalPlace, resolvePart, validateData } from "../src/lib/db";
 import { filterKanji } from "../src/lib/search";
+import { buildFigure } from "../src/lib/kanjivg";
+import { readFileSync } from "node:fs";
 
 const errors = validateData();
 if (errors.length) {
@@ -33,17 +35,29 @@ if (radicalPlace(inu) !== "inside-right") throw new Error("乾 : radical dans �
 
 const chars = (query: string, lang: "fr" | "en" | "ja") =>
   filterKanji(allKanji(), query, lang).map((entry) => entry.char).join("");
-if (chars("repos", "fr") !== "休") throw new Error("FR repos");
-if (chars("キュウ", "fr") !== "") throw new Error("FR ne cherche pas les lectures");
-if (chars("rest", "en") !== "休") throw new Error("EN rest");
-if (chars("repos", "en") !== "") throw new Error("EN ignore le sens français");
-if (chars("休む", "ja") !== "休") throw new Error("JA 休む");
-if (chars("キュウ", "ja") !== "求休") throw new Error("JA キュウ");
-if (chars("きゅう", "ja") !== "求休") throw new Error("JA hiragana");
-if (chars("やすむ", "ja") !== "休") throw new Error("JA やすむ");
-if (chars("やす", "ja") !== "休") throw new Error("JA やす");
-if (chars("言", "fr") !== "警話" || chars("言", "en") !== "警話" || chars("言", "ja") !== "警話") {
-  throw new Error("言 dans les trois langues");
+if (!chars("repos", "fr").includes("休")) throw new Error("FR repos");
+if (filterKanji(allKanji(), "キュウ", "fr").some((entry) => entry.char === "休")) {
+  throw new Error("FR ne cherche pas la lecture de 休");
 }
+if (!chars("rest", "en").includes("休")) throw new Error("EN rest");
+if (chars("repos", "en") !== "") throw new Error("EN ignore le sens français");
+if (!chars("休む", "ja").includes("休")) throw new Error("JA 休む");
+if (!chars("キュウ", "ja").includes("休") || !chars("キュウ", "ja").includes("求")) throw new Error("JA キュウ");
+if (!chars("きゅう", "ja").includes("休")) throw new Error("JA hiragana");
+if (!chars("やすむ", "ja").includes("休")) throw new Error("JA やすむ");
+if (!chars("やす", "ja").includes("休")) throw new Error("JA やす");
+for (const lang of ["fr", "en", "ja"] as const) {
+  const gon = chars("言", lang);
+  if (!gon.includes("警") || !gon.includes("話")) throw new Error(`言 devrait inclure 警 et 話 en ${lang}`);
+}
+if (allKanji().length < 600) throw new Error("la liste N5–N3 est incomplète");
 
-console.log(`ok ${getKanji("話")?.char} et 16 autres`);
+const kyuuSvg = readFileSync("public/kanjivg/04f11.svg", "utf8");
+const kyuuFigure = buildFigure(kyuu, kyuuSvg);
+if (kyuuFigure.whole || kyuuFigure.defaultId !== "ninben") throw new Error("休 : dessin en deux pièces, radical 亻");
+const inuSvg = readFileSync(`public/kanjivg/${inu.char.codePointAt(0)!.toString(16).padStart(5, "0")}.svg`, "utf8");
+const inuFigure = buildFigure(inu, inuSvg);
+if (inuFigure.whole || !inuFigure.zones.some((zone) => zone.char === "𠦝")) {
+  throw new Error("乾 : la pièce gauche est 𠦝");
+}
+console.log(`ok ${allKanji().length} kanji, dont ${getKanji("話")?.char}`);

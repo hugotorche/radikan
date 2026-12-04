@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { allKanji, getRadical, isLayout, resolvePart } from "@/lib/db";
 import { ui } from "@/lib/i18n";
 import type { KanjiFigure, KanjiZone } from "@/lib/kanji-figure-model";
@@ -161,9 +159,11 @@ function kanjiGroup(root: XmlNode, char: string): XmlNode {
   throw new Error(`Groupe KanjiVG introuvable pour ${char}`);
 }
 
-export function buildFigure(kanji: Kanji): KanjiFigure {
-  const file = path.join(process.cwd(), "src/data/kanjivg", `${kanji.char.codePointAt(0)!.toString(16).padStart(5, "0")}.svg`);
-  const svg = fs.readFileSync(file, "utf8");
+export function kanjiSvgCode(char: string): string {
+  return char.codePointAt(0)!.toString(16).padStart(5, "0");
+}
+
+export function buildFigure(kanji: Kanji, svg: string): KanjiFigure {
   const group = kanjiGroup(parseSvg(svg), kanji.char);
   const top = group.children.filter((child) => child.tag === "g" || child.tag === "path");
   const loose = top.filter((child) => child.tag === "path");

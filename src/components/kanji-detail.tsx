@@ -7,7 +7,6 @@ import { Tr } from "@/components/tr";
 import { Button } from "@/components/ui/button";
 import { getRadical, radicalFormUsed, radicalPlace } from "@/lib/db";
 import { kangxiPhrase, placePhrase, strokePhrase, ui } from "@/lib/i18n";
-import { buildFigure } from "@/lib/kanjivg";
 import { formatKun } from "@/lib/format";
 import type { Kanji } from "@/lib/types";
 
@@ -15,7 +14,6 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
   const radical = getRadical(kanji.radicalId);
   const form = radicalFormUsed(kanji);
   const place = radicalPlace(kanji);
-  const figure = buildFigure(kanji);
   const placeText = place ? placePhrase(place) : ui.dictionaryKey;
 
   return (
@@ -39,7 +37,7 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
 
       <div className="px-5">
         <h1 className="sr-only">{kanji.char}</h1>
-        <KanjiFigure kanji={kanji.char} figure={figure} />
+        <KanjiFigure kanji={kanji} />
 
         <p className="mt-5 text-center font-display text-[1.65rem] leading-tight text-ink">
           <Tr fr={kanji.meaningsFr[0]} en={kanji.meaningsEn[0]} ja={kanji.meaningsJa[0]} />
@@ -123,7 +121,7 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
           <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">
             CC BY-SA 3.0
           </a>
-          .
+          . <Tr {...ui.sources} />
         </footer>
       </div>
     </article>

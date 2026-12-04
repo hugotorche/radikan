@@ -230,7 +230,7 @@
       "nameJa": "しんにょう",
       "meaningFr": "chemin",
       "meaningEn": "road",
-      "meaningJa": "道",
+      "meaningJa": "進む・道",
       "strokes": 3,
       "forms": [
         {
@@ -262,8 +262,8 @@
   ],
   "components": [
     {
-      "id": "龺",
-      "char": "龺",
+      "id": "𠦝",
+      "char": "𠦝",
       "meaningFr": "soleil levant",
       "meaningEn": "rising sun",
       "meaningJa": "日の出",
@@ -336,9 +336,9 @@
     {
       "id": "关",
       "char": "关",
-      "meaningFr": "élément graphique",
-      "meaningEn": "graphic element",
-      "meaningJa": "形の部品",
+      "meaningFr": "丷 sur 天, haut de 送",
+      "meaningEn": "丷 over 天, top of 送",
+      "meaningJa": "丷と天、送の上部",
       "strokes": 6
     },
     {
@@ -419,7 +419,7 @@
         "layout": "lr",
         "parts": [
           {
-            "ref": "龺"
+            "ref": "𠦝"
           },
           {
             "ref": "乞",
@@ -649,7 +649,7 @@
         "edge"
       ],
       "meaningsJa": [
-        "機会",
+        "際",
         "きわ"
       ],
       "on": [
@@ -684,7 +684,8 @@
         "warn"
       ],
       "meaningsJa": [
-        "戒める"
+        "警める",
+        "警告"
       ],
       "on": [
         "ケイ"

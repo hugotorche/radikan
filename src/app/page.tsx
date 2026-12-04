@@ -17,6 +17,9 @@ export default function HomePage() {
         </p>
       </header>
       <KanjiSearchList />
+      <p className="px-5 pt-6 pb-2 text-center text-[11px] leading-relaxed text-muted">
+        <Tr {...ui.sources} />
+      </p>
     </main>
   );
 }
