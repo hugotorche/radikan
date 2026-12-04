@@ -92,7 +92,19 @@ export const ui = {
   language: { fr: "Langue", en: "Language", ja: "言語" },
   drawingOf: { fr: "Dessin de", en: "Drawing of", ja: "字形：" },
   radicalOf: { fr: "radical de", en: "radical of", ja: "の部首" },
+  wordsTitle: { fr: "Mots avec ce kanji", en: "Words", ja: "この漢字を使う言葉" },
+  wordsLoading: { fr: "Chargement des mots…", en: "Loading words…", ja: "言葉を読み込み中…" },
+  wordsOther: { fr: "Autres mots courants", en: "Other common words", ja: "その他のよく使う言葉" },
+  usedBy: { fr: "Kanji qui l'utilisent", en: "Kanji that use it", ja: "これを使う漢字" },
 } satisfies Record<string, Phrase>;
+
+export function showAllPhrase(count: number): Phrase {
+  return {
+    fr: `Voir tout (${count})`,
+    en: `Show all (${count})`,
+    ja: `すべて見る（${count}）`,
+  };
+}
 
 const places: Record<PlaceKey, Phrase> = {
   left: { fr: "à gauche", en: "on the left", ja: "左" },

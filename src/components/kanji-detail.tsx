@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { Decomposition } from "@/components/decomposition";
 import { DocumentTitle } from "@/components/language-switch";
+import { KanjiDossier } from "@/components/kanji-words";
 import { KanjiFigure } from "@/components/kanji-figure";
 import { Tr } from "@/components/tr";
 import { Button } from "@/components/ui/button";
@@ -111,6 +112,8 @@ export function KanjiDetail({ kanji }: { kanji: Kanji }) {
             ) : null}
           </section>
         ) : null}
+
+        <KanjiDossier kanji={kanji} />
 
         <footer className="mt-8 text-center text-[11px] leading-relaxed text-muted">
           <Tr {...ui.strokesCredit} />{" "}
