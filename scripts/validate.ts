@@ -1,6 +1,6 @@
 import { allKanji, getKanji, radicalPlace, resolvePart, validateData } from "../src/lib/db";
 import { componentVocab, kanjiUsingComponent } from "../src/lib/component-uses";
-import { filterKanji } from "../src/lib/search";
+import { filterKanji, searchKanji } from "../src/lib/search";
 import { buildFigure } from "../src/lib/kanjivg";
 import { readFileSync } from "node:fs";
 
@@ -48,8 +48,34 @@ if (!chars("きゅう", "ja").includes("休")) throw new Error("JA hiragana");
 if (!chars("やすむ", "ja").includes("休")) throw new Error("JA やすむ");
 if (!chars("やす", "ja").includes("休")) throw new Error("JA やす");
 for (const lang of ["fr", "en", "ja"] as const) {
-  const gon = chars("言", lang);
-  if (!gon.includes("警") || !gon.includes("話")) throw new Error(`言 devrait inclure 警 et 話 en ${lang}`);
+  const gon = searchKanji(allKanji(), "言", lang);
+  const found = gon.kanji.map((entry) => entry.char).join("");
+  if (!gon.radicals.some((sense) => sense.chars.includes("言"))) throw new Error(`言 est un radical en ${lang}`);
+  if (!found.includes("警") || !found.includes("話")) throw new Error(`言 devrait inclure 警 et 話 en ${lang}`);
+}
+const parole = searchKanji(allKanji(), "parole", "fr");
+if (!parole.radicals.some((sense) => sense.chars[0] === "言")) throw new Error("parole → 言");
+if (!parole.kanji.some((entry) => entry.char === "話")) throw new Error("parole liste 話");
+if (searchKanji(allKanji(), "parole", "en").radicals.length) throw new Error("EN ignore parole");
+const eau = searchKanji(allKanji(), "eau", "fr");
+if (!eau.radicals.some((sense) => sense.chars.includes("氵") && sense.chars.includes("水"))) {
+  throw new Error("eau → 氵/水");
+}
+if (eau.radicals.some((sense) => sense.chars.includes("刂"))) throw new Error("eau ne doit pas prendre couteau");
+const water = searchKanji(allKanji(), "water", "en");
+if (!water.radicals.some((sense) => sense.chars.includes("氵"))) throw new Error("water → 氵");
+if (searchKanji(allKanji(), "water", "fr").radicals.length) throw new Error("FR ignore water");
+const person = searchKanji(allKanji(), "personne", "fr");
+if (!person.radicals.some((sense) => sense.chars.includes("亻") && sense.chars.includes("人"))) {
+  throw new Error("personne → 亻/人");
+}
+if (!person.kanji.some((entry) => entry.char === "休")) throw new Error("personne liste 休");
+if (!searchKanji(allKanji(), "parler", "fr").kanji.some((entry) => entry.char === "話")) {
+  throw new Error("parler trouve 話");
+}
+if (searchKanji(allKanji(), "やすむ", "ja").radicals.length) throw new Error("JA ne cherche pas un sens français");
+if (!searchKanji(allKanji(), "亻", "fr").radicals.some((sense) => sense.chars.includes("亻"))) {
+  throw new Error("亻 est un radical");
 }
 if (allKanji().length < 600) throw new Error("la liste N5–N3 est incomplète");
 

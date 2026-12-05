@@ -39,6 +39,15 @@ type CompactIndex = {
     ne?: string;
     nj?: string;
   }[];
+  /** Frequent radicals searchable by a short French or English sense. */
+  rs?: { id: string; c: string[]; fr: string[]; en: string[] }[];
+};
+
+export type RadicalSense = {
+  id: string;
+  chars: string[];
+  fr: string[];
+  en: string[];
 };
 
 function expand(index: CompactIndex): RadikanData {
@@ -105,6 +114,17 @@ const kanjiByChar = new Map(data.kanji.map((kanji) => [kanji.char, kanji]));
 
 export function allKanji(): Kanji[] {
   return data.kanji;
+}
+
+const senses: RadicalSense[] = ((raw as CompactIndex).rs ?? []).map((row) => ({
+  id: row.id,
+  chars: row.c,
+  fr: row.fr,
+  en: row.en,
+}));
+
+export function radicalSenses(): RadicalSense[] {
+  return senses;
 }
 
 export function getKanji(char: string): Kanji | undefined {

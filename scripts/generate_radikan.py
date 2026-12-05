@@ -752,6 +752,7 @@ def main() -> None:
         "radicals": [compact_radical(radical) for radical in radicals_by_number.values()],
         "components": [compact_component(row) for row in components.values()],
         "kanji": kanji_rows,
+        "rs": radical_senses(list(radicals_by_number.values()), kanji_rows),
     }
     # Keep explicit nulls for missing structure.
     for row in index["kanji"]:
@@ -818,6 +819,64 @@ def compact_radical(radical: dict) -> dict:
 
 def compact_component(row: dict) -> dict:
     return {"id": row["id"], "c": row["char"], "fr": row["meaningFr"], "en": row["meaningEn"], "ja": row["meaningJa"]}
+
+
+# Extra everyday senses for the radicals Hugo named. The gloss stays too.
+SENSE_EXTRAS = {
+    "hito": {"fr": ["personne"], "en": ["person", "human"]},
+    "gen": {"fr": ["parole"], "en": ["speech"]},
+    "mizu": {"fr": ["eau"], "en": ["water"]},
+}
+SENSE_MIN_KANJI = 4
+SENSE_CAP = 50
+
+
+def clean_sense(text: str) -> list[str]:
+    text = text.split("(")[0]
+    words = []
+    for part in re.split(r"[,/·]", text):
+        word = part.strip()
+        if not word or len(word) > 24:
+            continue
+        if "radical" in word.lower():
+            continue
+        words.append(word)
+    return words
+
+
+def radical_senses(radicals: list[dict], kanji_rows: list[dict]) -> list[dict]:
+    """FR/EN senses for the radicals that actually show up often."""
+    counts: dict[str, int] = defaultdict(int)
+    for row in kanji_rows:
+        counts[row["r"]] += 1
+    ranked = sorted(
+        (radical for radical in radicals if counts[radical["id"]] >= SENSE_MIN_KANJI),
+        key=lambda radical: (-counts[radical["id"]], radical["id"]),
+    )[:SENSE_CAP]
+    table = []
+    for radical in ranked:
+        extra = SENSE_EXTRAS.get(radical["id"], {})
+        fr: list[str] = []
+        en: list[str] = []
+        for word in list(extra.get("fr", [])) + clean_sense(radical["meaningFr"]):
+            if word not in fr:
+                fr.append(word)
+        for word in list(extra.get("en", [])) + clean_sense(radical["meaningEn"]):
+            if word not in en:
+                en.append(word)
+        if not fr and not en:
+            continue
+        kangxi = radical["kangxiChar"]
+        forms = []
+        for form in radical["forms"]:
+            if form["char"] not in forms:
+                forms.append(form["char"])
+        variants = [char for char in forms if char != kangxi]
+        chars = variants + ([kangxi] if kangxi not in variants else [])
+        if kangxi not in chars:
+            chars.append(kangxi)
+        table.append({"id": radical["id"], "c": chars, "fr": fr[:3], "en": en[:3]})
+    return table
 
 
 def is_kana(ch: str) -> bool:

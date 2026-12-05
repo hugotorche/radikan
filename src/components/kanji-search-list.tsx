@@ -1,21 +1,34 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/language-switch";
 import { Tr } from "@/components/tr";
-import { allKanji } from "@/lib/db";
+import { allKanji, getKanji, type RadicalSense } from "@/lib/db";
 import { ui } from "@/lib/i18n";
 import { readingLine } from "@/lib/format";
-import { filterKanji } from "@/lib/search";
+import { searchKanji } from "@/lib/search";
 
 export function KanjiSearchList() {
   const kanji = allKanji();
   const lang = useLang();
   const [query, setQuery] = useState("");
+  const [applied, setApplied] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
-  const visible = filterKanji(kanji, query, lang);
+  useEffect(() => {
+    if (!query.trim()) {
+      setApplied("");
+      return;
+    }
+    const timer = setTimeout(() => setApplied(query), 150);
+    return () => clearTimeout(timer);
+  }, [query]);
+  const result = searchKanji(kanji, applied, lang);
+  const headChars = new Set(
+    result.radicals.flatMap((sense) => (sense.chars.length === 1 ? sense.chars : [])),
+  );
+  const visible = result.kanji.filter((entry) => !headChars.has(entry.char));
 
   return (
     <>
@@ -64,7 +77,7 @@ export function KanjiSearchList() {
           ) : null}
         </div>
       </form>
-      {visible.length === 0 ? (
+      {visible.length === 0 && result.radicals.length === 0 ? (
         <p
           id={listId}
           role="status"
@@ -74,6 +87,11 @@ export function KanjiSearchList() {
         </p>
       ) : (
         <ul id={listId} className="border-t border-line">
+          {result.radicals.map((sense) => (
+            <li key={sense.id} className="border-b border-line bg-seal-soft/60">
+              <RadicalHead sense={sense} lang={lang} />
+            </li>
+          ))}
           {visible.map((entry) => (
             <li key={entry.char} className="border-b border-line">
               <Link
@@ -97,5 +115,34 @@ export function KanjiSearchList() {
         </ul>
       )}
     </>
+  );
+}
+
+function RadicalHead({ sense, lang }: { sense: RadicalSense; lang: "fr" | "en" | "ja" }) {
+  const senseWord = (lang === "en" ? sense.en : sense.fr)[0];
+  const linkChar = sense.chars.length === 1 ? sense.chars[0] : undefined;
+  const linked = linkChar ? getKanji(linkChar) : undefined;
+  const body = (
+    <>
+      <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-card font-kanji text-[1.85rem] text-seal shadow-[inset_0_0_0_1px_rgba(194,65,45,0.35)]">
+        {sense.chars[0]}
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[1.05rem] font-medium text-ink">
+          {sense.chars.join("  ")}
+        </span>
+        <span className="mt-0.5 block truncate text-sm text-muted">
+          <Tr {...ui.radical} />
+          {senseWord && lang !== "ja" ? <span>{" · "}{senseWord}</span> : null}
+        </span>
+      </span>
+    </>
+  );
+  const className = "flex items-center gap-4 px-5 py-3.5";
+  if (!linked || !linkChar) return <div className={className}>{body}</div>;
+  return (
+    <Link href={`/kanji/${encodeURIComponent(linkChar)}`} className={`${className} transition-colors hover:bg-card active:bg-seal-soft`}>
+      {body}
+    </Link>
   );
 }

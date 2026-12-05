@@ -1,6 +1,11 @@
-import { getRadical, isLayout, resolvePart } from "@/lib/db";
+import { getRadical, isLayout, radicalSenses, resolvePart, type RadicalSense } from "@/lib/db";
 import type { Lang } from "@/lib/i18n";
 import type { Kanji, PartNode } from "@/lib/types";
+
+export type SearchResult = {
+  radicals: RadicalSense[];
+  kanji: Kanji[];
+};
 
 /** Case- and accent-insensitive fold. Hiragana and katakana compare equal. */
 export function foldSearch(value: string): string {
@@ -63,4 +68,49 @@ export function filterKanji(entries: Kanji[], query: string, lang: Lang): Kanji[
   const needle = foldSearch(query.trim());
   if (!needle) return entries;
   return entries.filter((entry) => searchHaystack(entry, lang).includes(needle));
+}
+
+/** "eau" matches "eau", not the middle of "couteau". "par" still matches "parole". */
+function senseMatches(word: string, needle: string): boolean {
+  const folded = foldSearch(word);
+  if (folded.startsWith(needle)) return true;
+  return folded.split(/[^a-z0-9]+/).some((part) => part.startsWith(needle));
+}
+
+function matchingRadicals(query: string, lang: Lang): RadicalSense[] {
+  const trimmed = query.trim();
+  const needle = foldSearch(trimmed);
+  if (!needle) return [];
+  return radicalSenses().filter((sense) => {
+    if (sense.chars.some((char) => char === trimmed)) return true;
+    if (lang === "ja") return false;
+    const words = lang === "en" ? sense.en : sense.fr;
+    return words.some((word) => senseMatches(word, needle));
+  });
+}
+
+/**
+ * Index-only search. A matching radical is returned separately so the list
+ * can show it before the kanji that use it.
+ */
+export function searchKanji(entries: Kanji[], query: string, lang: Lang): SearchResult {
+  const needle = foldSearch(query.trim());
+  if (!needle) return { radicals: [], kanji: entries };
+  const radicals = matchingRadicals(query, lang);
+  const radicalIds = new Set(radicals.map((sense) => sense.id));
+  const haystack = filterKanji(entries, query, lang);
+  const seen = new Set<string>();
+  const kanji: Kanji[] = [];
+  for (const entry of entries) {
+    if (!radicalIds.has(entry.radicalId)) continue;
+    if (seen.has(entry.char)) continue;
+    seen.add(entry.char);
+    kanji.push(entry);
+  }
+  for (const entry of haystack) {
+    if (seen.has(entry.char)) continue;
+    seen.add(entry.char);
+    kanji.push(entry);
+  }
+  return { radicals, kanji };
 }
